@@ -122,6 +122,8 @@ For a sense of scale, here are Claude Code's own usage stats for the period. A c
 
 97% of those tokens were read from the prompt cache. Almost all of that was agents re-reading project context they'd already loaded, which the cache makes cheap. Opus 5.5 did most of the work, and the longest session ran for nearly three days straight.
 
+Some of those sessions ran for days, but they didn't drag days of history around with them. The orchestrating session was told to stay lean and hand the real work to sub agents. Each one started with a clean context, did one job and reported back a short summary. That kept every context small and focused, which kept the agents sharp and the costs down.
+
 ## What made it work
 
 I didn't write the code, but that doesn't mean engineering experience stopped mattering. The agents were very good at building what I asked for. Knowing what to ask for came from years of building software, and it's most of the reason the project still held together at the end.
