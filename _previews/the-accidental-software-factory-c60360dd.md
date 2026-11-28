@@ -211,8 +211,6 @@ None of that changes the basic setup though: a backlog that agents pick up, an a
 
 Over those six weeks the role shifted from writing plans for agents, to writing a PRD and letting them plan, to running a board: move a card, answer a question, playtest a build in the evening. I was still in it every day, just focused on outcomes rather than the how.
 
-<div class="steps"><div><i>1</i>Writing plans for agents</div><div><i>2</i>Writing a PRD and letting them plan</div><div><i>3</i>Running the board</div></div>
-
 Two weak links remain. The first is the machine in my office: if it reboots, or a loop isn't restarted, everything stops, so it needs proper hosting. The second is the cron loops. Waking every agent every 10 minutes to check for changes is clunky. The next version should be event driven, with an Upswell update triggering the right agent the moment a card moves.
 
 Engineering experience is what kept it holding together. The new skills were on the product side: defining the north star early and holding to it rather than iterating away from it, thinking ideas through before firing them off, and giving feedback clear enough to act on.
