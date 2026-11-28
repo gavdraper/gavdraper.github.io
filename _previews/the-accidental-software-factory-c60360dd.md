@@ -171,6 +171,10 @@ Saving questions for the nightly release meant the agents weren't sat waiting on
 
 Each status means one thing and has one owner. An agent doesn't need to know what the others are doing, just which column is theirs and where the card goes next.
 
+### Give agents tools they can drive
+
+Whatever the agents need to work with should have a good CLI or API. That's the reason I built Upswell rather than reaching for an existing tool: I needed something lightweight that my agents had real control over. They drove it through a small command line client, with one command each to list the queue, read an item with its attachments, comment with mockups attached, start work, mark it landed with the commit, and mark everything shipped on release.
+
 ### Invest in context
 
 This wasn't a 200 line todo list app. By the end it was around 600,000 lines of code plus all the art, audio and writing above, and the process was working as well at the end as it did at the start. That came down to building up context in the repo to make the agents' lives easier, and documenting decisions as we went rather than leaving them in my head or buried in old sessions. Those 832 decisions are why an agent picking up a card in week six didn't undo something we'd settled in week one.
