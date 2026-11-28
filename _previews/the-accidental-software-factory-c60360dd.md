@@ -116,11 +116,11 @@ The writing was the weak spot. Scenes were often incoherent with each other, and
 
 All of this ran on a personal Claude Ultra plan, with no API billing on top. Most weeks the agents were running close to 24/7, and I only hit the weekly usage limit a couple of times, usually within 24 hours of it resetting anyway.
 
-For a sense of scale, here's what the Claude Code session logs show. These only cover the last five weeks, because the first week's logs had already been cleared, so the real totals are higher:
+For a sense of scale, here are Claude Code's own usage stats for the period. A couple of small side projects ran alongside, but almost all of it was this:
 
-<div class="stats four"><div><b>24B+</b><span>tokens processed</span></div><div><b>95M</b><span>output tokens</span></div><div><b>140k</b><span>model responses</span></div><div><b>~80%</b><span>of output from Opus</span></div></div>
+<div class="stats four"><div><b>60.7B</b><span>tokens processed</span></div><div><b>232M</b><span>output tokens</span></div><div><b>394</b><span>sessions</span></div><div><b>46 / 49</b><span>days active</span></div></div>
 
-97% of those tokens were read from the prompt cache. Almost all of that was agents re-reading project context they'd already loaded, which the cache makes cheap. Sonnet picked up most of the smaller fixes.
+97% of those tokens were read from the prompt cache. Almost all of that was agents re-reading project context they'd already loaded, which the cache makes cheap. Opus 5.5 did most of the work, and the longest session ran for nearly three days straight.
 
 ## What made it work
 
