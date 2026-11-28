@@ -170,7 +170,7 @@ Anything done more than a couple of times got written down once as a skill or a 
 
 Unit tests weren't enough on their own, so I asked for:
 
-- **Screenshot tests:** named Steam Deck screenshots rendered from the real game, with automated checks such as a character's name tag never being hidden behind the HUD.
+- **Screenshot tests:** Steam Deck screenshots rendered from the real game, with automated checks such as a character's name tag never being hidden behind the HUD.
 - **Playthroughs:** the game played with a simulated controller as part of the full test run.
 - **Soak tests:** a bot plays the real game for hours, logging memory, frame times and errors.
 - **Simulations:** a fast-forward of the economy with bot players, to spot pacing problems weeks into a run.
