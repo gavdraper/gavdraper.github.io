@@ -110,6 +110,8 @@ Code was only part of it. By the end the repo held:
 
 All of it came through nearly 5,000 commits, peaking at 390 in a single day.
 
+My side of it fitted into evenings over just over six weeks. Using LLMs the way I normally do, I'm confident it would have taken at least twice as long. Without LLMs at all, it's not something I could have taken on as a hobby project. I'd guess 12 months or more.
+
 ## Where it fell down
 
 The writing was the weak spot. Scenes were often incoherent with each other, and some of it simply made no sense. The tests could check that every line was wired up and every trigger fired, but not whether the story held together. Because it was written so fast, catching that meant a fairly large manual review to correct it.
