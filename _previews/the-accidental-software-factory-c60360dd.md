@@ -11,7 +11,7 @@ Over the last 12-18 months, AI has enabled me to ship more side projects than in
 
 I've spent a lot of that time working through different harnesses, skills and agent setups, and for the last couple of months I've been running the most complete version of it yet. The project was Ink & Bone, a cozy pixel art game about running a tattoo shop, but the game isn't really the point. The point is the process it ended up running on, and why each piece of it is there.
 
-I never set out to build a software factory. I didn't design this process up front, and if you'd shown me the end state at the start I'd have said it was overkill for a side project. It evolved one step at a time. Each time something slowed me down I removed that barrier, and each fix exposed the next one. A few weeks later I looked up and realised I was running a factory.
+I never set out to build a software factory. I didn't design this process up front, and if you'd shown me the end state at the start I'd have said it was overkill for a side project. It evolved one step at a time. Each time something slowed me down I removed that barrier, and each fix exposed the next one. A few weeks in, it looked a lot like a software factory.
 
 One caveat up front: it's a hobby project with no real users, which is exactly why I could push this further than I would on a production system.
 
@@ -89,7 +89,7 @@ Another time, one of the agents asked if it could make changes to Upswell itself
 
 The process also learned from its own mistakes. Every few cycles a review agent wrote a retro, and anything that went wrong became a rule. Early on, the orchestrator force-removed some agents' worktrees without checking them and lost work. The retro turned that into a rule (back up any dirty worktree before removing it) and a git hook that logs every checkout so it couldn't quietly happen again. By the end the repo's tools folder held over a hundred scripts like that, and the agents wrote every one of them.
 
-After that I started watching for good behaviour as closely as bad, and writing it down when I saw it so it stuck.
+So I started watching for useful behaviour as well as mistakes, and adding it to the guidelines when I saw it.
 
 ## What came out the other end
 
@@ -144,11 +144,11 @@ Alongside the 6,600 unit tests there are:
 
 Whenever something had to be done the same way every time, I asked for a script rather than trusting an agent to remember the steps. Committing, running the right tests, taking screenshots, cutting a release and pushing a build to my Steam Deck are all a single command.
 
-None of that is new. It's what I'd push for on any team I've led. The difference is that I no longer had to build it myself, only know to ask for it.
+None of that is new, it's what I'd push for on any team. The difference this time is that I asked for it rather than built it.
 
 ## What did it cost?
 
-Less than you'd think. All of this ran on a personal Claude Ultra plan, with no API billing on top. Most weeks the agents were running close to 24/7, and I only hit the weekly usage limit a couple of times, usually within 24 hours of it resetting anyway.
+All of this ran on a personal Claude Ultra plan, with no API billing on top. Most weeks the agents were running close to 24/7, and I only hit the weekly usage limit a couple of times, usually within 24 hours of it resetting anyway.
 
 For a sense of scale, here's what the Claude Code session logs show. These only cover the last five weeks, because the first week's logs had already been cleared, so the real totals are higher:
 
@@ -200,12 +200,12 @@ This is the extreme end, and it was incredibly fun throwing something in one end
 - **Tests for the agents.** If I change a prompt I want to know the agent still behaves.
 - **Someone accountable.** A named human owns every change that goes out.
 
-The shape stays the same though: a backlog that agents pick up, a specialised agent for each stage, and a human steering from the board. I think that's where this is heading.
+None of that changes the basic setup though: a backlog that agents pick up, an agent for each stage, and a human steering from the board.
 
 ## What's next
 
 The remaining weak link is the machine in my office. If it reboots, or I don't restart a loop, the whole team stops. The next step is hosting all of this so it runs on its own, without me kicking off loops and crons by hand.
 
-I set out to find where the next gains were beyond writing the code. I never planned a factory, I just kept removing whatever was in the way. The real gain came from treating AI less like a tool I use and more like a team I manage.
+I set out to find where the next gains were beyond writing the code. I never planned a factory, I just kept removing whatever was in the way.
 
 *If you're curious about the game itself, here's the [Ink & Bone dev trailer](https://www.youtube.com/watch?v=oxN0Gj8KD1s). The agents made that too.*
