@@ -9,7 +9,7 @@ featured_image: '/images/hero-images/accidental-software-factory.png'
 
 Over the last 12-18 months, LLMs have enabled, and if I'm honest encouraged, me to ship more side projects than in the previous 10 years combined. The models have got to the point where, for most of what I build, writing the code is pretty much a solved problem. The bottleneck moved to the feedback cycle: how quickly I could see what had been built, decide what should change and get that back to the agents. Removing the friction there was the next logical step.
 
-I've spent a lot of that time working through different harnesses, skills and agent setups, and for the last six weeks I've been running the most complete version of it yet. The project was a cozy pixel art game, but the game isn't really the point. The point is the process it ended up running on, and how and why each piece of it got added.
+I've spent a lot of that time working through different harnesses, skills and agent setups, and for the last six weeks I've been running the most complete version of it yet. The project was a cozy pixel art game, but this post is about the process it ended up running on, and how and why each piece of it got added.
 
 I never set out to build a software factory. I didn't design this process up front, and if you'd shown me the end state at the start I'd have said it was overkill for a side project. It evolved one step at a time. Each time something slowed me down I removed that barrier, and each fix exposed the next one. A few weeks in, that's what I had.
 
@@ -33,7 +33,7 @@ That sat alongside a CLAUDE.md setting the engineering standards: work TDD, vali
 
 ## The nightly release
 
-I ran the loop 24/7 for the first week. The important part of that prompt is the second paragraph. Rather than stopping to ask me things all day, the agent saved its questions and sent them with the nightly build, along with screenshots and a summary of its day. One message a night, then I'd playtest the build and reply. I was genuinely excited to get that message every night.
+I ran the loop 24/7 for the first week. The important part of that prompt is the second paragraph. Rather than stopping to ask me things all day, the agent saved its questions and sent them with the nightly build, along with screenshots and a summary of its day. One message a night, then I'd playtest the build and reply. I was excited to get that message every night.
 
 The weak spot was feedback. To change direction I had to jump on, stop the loop, make the change and start it again. That's friction, and removing it was the next step.
 
@@ -69,11 +69,11 @@ On top of the nightly build, a Telegram bot sent me an update twice a day with w
 
 ## Why so many agents?
 
-I could have kept one big agent doing everything. Splitting it up meant each agent could be small and repeatable, focussed and tuned for one job.
+I could have kept one big agent doing everything. Splitting it up meant each agent could be small and repeatable, focused and tuned for one job.
 
-The research agent is the best example. It had a well defined flow of its own: it kept its citations, a record of the research it had already read and the searches it had already run, a list of places not to go, and instructions for ranking what it found. Dangerous Dave on Reddit with one post to his name is not the same as an in-depth article from a respected industry site, and the agent needed to know that. None of that belongs in the build agent's head, and stuffing it all into one prompt would have made every job worse.
+The research agent had a well defined flow of its own: it kept its citations, a record of the research it had already read and the searches it had already run, a list of places not to go, and instructions for ranking what it found. Dangerous Dave on Reddit with one post to his name is not the same as an in-depth article from a respected industry site, and the agent needed to know that. None of that belongs in the build agent's head, and stuffing it all into one prompt would have made every job worse.
 
-You could see it in the output. When I asked why players drift away from cozy games after the first few weeks, it came back with a report built on Steam achievement stats, review samples and academic papers. Every claim had a citation, there was a table ranking each recommendation by how strong the evidence was, and it was upfront about its limits: Reddit couldn't be accessed, some samples were tiny, and in its own words the findings were "strong direction, not proof".
+When I asked why players drift away from cozy games after the first few weeks, it came back with a report built on Steam achievement stats, review samples and academic papers. Every claim had a citation, there was a table ranking each recommendation by how strong the evidence was, and it was upfront about its limits: Reddit couldn't be accessed, some samples were tiny, and in its own words the findings were "strong direction, not proof".
 
 <figure class="excerpt"><table><thead><tr><th>Recommendation</th><th>Strength of evidence</th></tr></thead><tbody><tr><td>Read the play data and run outside playtests before building more</td><td>Strong need</td></tr><tr><td>A long tattoo across several visits for regulars you already know</td><td>Medium, untested in games</td></tr><tr><td>Let late-game money visibly improve the street</td><td>Weak, inferred</td></tr></tbody></table><figcaption>An excerpt from the research agent's report, which ranked every recommendation by how strong the evidence behind it was</figcaption></figure>
 
@@ -85,7 +85,7 @@ Plenty of the process came from the agents rather than me. They started interact
 
 The mockups were never in a prompt. When I kicked off an early version of the planning agent, I didn't expect it to start posting mockups to Upswell for me to choose from and tagging me for review. Once it did, I explicitly added it to the guidelines: this is how I want you to work.
 
-Another time, one of the agents asked if it could make changes to Upswell itself to add a Pending release status, for work that was merged but not yet live, because it had found a gap in its workflow. It was right, so I said yes.
+Another time, one of the agents asked if it could make changes to Upswell itself to add a Merged status, for work that was in main but not yet released, because it had found a gap in its workflow. It was right, so I said yes.
 
 The process also learned from its own mistakes. Every few cycles a review agent wrote a retro, and anything that went wrong became a rule. Early on, the orchestrator force-removed some agents' worktrees without checking them and lost work. The retro turned that into a rule (back up any dirty worktree before removing it) and a git hook that logs every checkout so it couldn't quietly happen again. By the end the repo's tools folder held over a hundred scripts like that, and the agents wrote every one of them.
 
@@ -132,7 +132,7 @@ Some of those sessions ran for days, but they didn't drag days of history around
 
 The agents were very good at building what I asked for, but knowing what to ask for came from years of building software, and that's most of the reason the project still held together at the end. None of the tooling and architecture below came out of an LLM by chance. I deliberately shaped what we were building around the architecture and tools I wanted the game to sit on top of, and asked for them early.
 
-### Write outcomes, not implementation
+### Describe the outcome
 
 The PRD said what to build and nothing about how. That kept my attention on the thing I'm best placed to judge, whether the game is right, and left the agents to own the code.
 
@@ -170,7 +170,7 @@ Artists got the same treatment. Art from the pipeline lands as Aseprite files, a
 
 Anything done more than a couple of times got written down once as a skill or a script, instead of being worked out from scratch each time. Want a new sprite? There's a skill covering where the files live, which pipeline to run, the palette and design rules, the guardrails, and a checklist to review the result against. Releasing, pushing a build to the Steam Deck and working the board are skills too, and committing, testing and taking screenshots are single commands. That saves tokens, because the agent isn't rediscovering the process, and it keeps each new sprite consistent with the last.
 
-### Test the game, not just the code
+### Test the actual game
 
 Unit tests weren't enough on their own, so I asked for:
 
@@ -186,7 +186,7 @@ Building up context in the repo, and recording decisions as we went rather than 
 
 <div class="log"><code>D-001&nbsp;&nbsp;2026-10-18</code><span>Runs of 12 in-game weeks are the structure</span><code>D-061&nbsp;&nbsp;2026-10-20</code><span>Balance moves to the end of the roadmap</span><code>D-137&nbsp;&nbsp;2026-10-24</code><span>Artists work in Aseprite; a hand-drawn file always wins</span><code>D-269&nbsp;&nbsp;2026-11-02</code><span>Only the first place can take a new lease for now</span><code>D-830&nbsp;&nbsp;2026-11-27</code><span>Floor scrub close-up redrawn at pixel scale</span></div>
 
-It also paid off in a way I didn't expect. Several times I asked for something that went against a decision we'd made weeks earlier, and instead of just doing it, the agent called me out. It quoted the decision, when we'd made it and why, then asked whether I wanted to reverse it or rethink the idea.
+Several times I asked for something that went against a decision we'd made weeks earlier, and instead of just doing it, the agent called me out. It quoted the decision, when we'd made it and why, then asked whether I wanted to reverse it or rethink the idea.
 
 ### Feedback becomes the bottleneck
 
