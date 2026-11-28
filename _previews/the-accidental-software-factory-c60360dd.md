@@ -177,7 +177,7 @@ Whatever the agents need to work with should have a good CLI or API. That's the 
 
 ### Pave golden paths
 
-Anything done more than a couple of times got written down once, as a skill or a step-by-step guide the agents reuse, instead of being worked out from scratch each time. Releasing, pushing a build to the Steam Deck and working the board are all skills. Adding a new piece of art has a guide covering where the files live, which pipeline to run, the palette and design rules, and a checklist to review the result against. That saves tokens, because the agent isn't rediscovering the process, and it keeps each new sprite consistent with the last.
+Anything done more than a couple of times got written down once as a skill the agents reuse, instead of being worked out from scratch each time. Want a new sprite? There's a skill covering where the files live, which pipeline to run, the palette and design rules, the guardrails, and a checklist to review the result against. Releasing, pushing a build to the Steam Deck and working the board are all skills too. That saves tokens, because the agent isn't rediscovering the process, and it keeps each new sprite consistent with the last.
 
 ### Invest in context
 
