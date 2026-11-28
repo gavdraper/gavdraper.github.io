@@ -269,3 +269,9 @@
 		height: 100%;
 	}
 }
+// Phones: let the post card run edge to edge so the text isn't inset twice
+@media only screen and (max-width: $break-tabletp - 1) {
+	.single .wrap {
+		padding: 0;
+	}
+}
