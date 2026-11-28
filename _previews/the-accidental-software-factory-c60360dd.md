@@ -41,7 +41,7 @@ The weak spot was feedback. To change direction I had to jump on, stop the loop,
 
 I asked a separate Claude session to build a web app along the lines of UserVoice, which I called Upswell. It lets me submit ideas, add comments and screenshots, and move items through statuses from Idea to Planned, In Progress, Committed and Released. I gave the loop an API key and added something like this to its prompt:
 
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>Check for any updated items in our feedback API, comment on them with any questions and action the ones you can, moving them through to In Progress, Merged, and when you release, move them to Released.</code></pre></div></div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>Check for any updated items in our feedback API, comment on them with any questions and action the ones you can, moving them through to In Progress and Committed, and when you release, move them to Released.</code></pre></div></div>
 
 Claude absolutely nailed it. It was straight into discussions with me in the comments, and within 5 minutes it had dropped a set of mockup screenshots into one of the items and asked me to pick one. Feedback went from "sit at my desk and stop the loop" to "type it on my phone wherever I am", and the loop picked it up automatically. By this point it was running 10 agents in parallel, and my machine was the limiting factor.
 
