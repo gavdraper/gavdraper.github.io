@@ -207,7 +207,7 @@ Over those six weeks my role shifted from writing plans for agents, to writing a
 
 That doesn't mean I was hands off. I was in it every day, it just made me much more focussed on the outcomes than the how.
 
-The remaining weak link is the machine in my office. If it reboots, or I don't restart a loop, the whole team stops, so the next step is hosting it so it runs on its own.
+There are two weak links left. The first is the machine in my office: if it reboots, or I don't restart a loop, the whole team stops, so it needs hosting somewhere it runs on its own. The second is the cron loops themselves. Waking every agent every 10 minutes to check whether anything has changed is clunky. The next version should be event driven, with an Upswell update triggering the right agent the moment a card moves, rather than agents polling for work.
 
 I set out to find where the next gains were beyond writing the code, and I never planned a factory. I just kept removing whatever was in the way. What surprised me was which skills it leaned on. My engineering experience mattered more than ever, because it decided what got asked for and whether the result held together. But it also forced me to level up on the product side: deciding what was worth building, thinking ideas through before firing them off, and giving feedback clear enough to act on.
 
