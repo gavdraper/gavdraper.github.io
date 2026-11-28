@@ -11,7 +11,7 @@ Over the last 12-18 months, AI has enabled me to ship more side projects than in
 
 I've spent a lot of that time working through different harnesses, skills and agent setups, and for the last six weeks I've been running the most complete version of it yet. The project was Ink & Bone, a cozy pixel art game about running a tattoo shop, but the game isn't really the point. The point is the process it ended up running on, and why each piece of it is there.
 
-I never set out to build a software factory. I didn't design this process up front, and if you'd shown me the end state at the start I'd have said it was overkill for a side project. It evolved one step at a time. Each time something slowed me down I removed that barrier, and each fix exposed the next one. A few weeks in, it looked a lot like a software factory.
+I never set out to build a software factory. I didn't design this process up front, and if you'd shown me the end state at the start I'd have said it was overkill for a side project. It evolved one step at a time. Each time something slowed me down I removed that barrier, and each fix exposed the next one. A few weeks in, that's what I had.
 
 One caveat up front: it's a hobby project with no real users, which is exactly why I could push this further than I would on a production system.
 
@@ -73,9 +73,7 @@ The research agent is the best example. It had a well defined flow of its own: i
 
 You could see it in the output. When I asked why players drift away from cozy games after the first few weeks, it came back with a report built on Steam achievement stats, review samples and academic papers. Every claim had a citation, there was a table ranking each recommendation by how strong the evidence was, and it was upfront about its limits: Reddit couldn't be accessed, some samples were tiny, and in its own words the findings were "strong direction, not proof".
 
-<figure class="excerpt"><table><thead><tr><th>Recommendation</th><th>Strength of evidence</th></tr></thead><tbody><tr><td>Read the play data and run outside playtests before building more</td><td>Strong need</td></tr><tr><td>Resolve where the tattoo art comes from, and say so</td><td>Strong on risk, small samples</td></tr><tr><td>A long tattoo across several visits for regulars you already know</td><td>Medium, untested in games</td></tr><tr><td>Let late-game money visibly improve the street</td><td>Weak, inferred</td></tr></tbody></table><figcaption>An excerpt from the research agent's report, which ranked every recommendation by how strong the evidence behind it was</figcaption></figure>
-
-It also flagged a risk I hadn't asked about. In comparable tattoo games, 10 of 11 reviews mentioning AI were negative, so it recommended paying a real tattooer to draw or approve the flash art.
+<figure class="excerpt"><table><thead><tr><th>Recommendation</th><th>Strength of evidence</th></tr></thead><tbody><tr><td>Read the play data and run outside playtests before building more</td><td>Strong need</td></tr><tr><td>A long tattoo across several visits for regulars you already know</td><td>Medium, untested in games</td></tr><tr><td>Let late-game money visibly improve the street</td><td>Weak, inferred</td></tr></tbody></table><figcaption>An excerpt from the research agent's report, which ranked every recommendation by how strong the evidence behind it was</figcaption></figure>
 
 It also made each agent easy to improve. When research came back thin, I tuned the research agent. When QA let something through, I tuned QA, without worrying about what else the change might break.
 
@@ -109,6 +107,10 @@ Code was only part of it. By the end the repo held:
 <figure><a href="{{site.url}}/images/posts/accidental-software-factory/shop-stages.png"><img src="{{site.url}}/images/posts/accidental-software-factory/shop-stages.png" alt="The starting shop as the pipeline draws it: derelict, cleared out, then open for business"></a><figcaption>The starting shop as the pipeline draws it: derelict, cleared out, then open for business</figcaption></figure>
 
 All of it came through nearly 5,000 commits, peaking at 390 in a single day.
+
+## Where it fell down
+
+Volume isn't the same as quality, and the writing was where that showed most. Scenes were often incoherent with each other, and some of it simply made no sense. The tests could check that every line was wired up and every trigger fired, but not whether the story held together. Because it was written so fast, catching that meant a fairly large manual review to correct it.
 
 ## What did it cost?
 
@@ -180,17 +182,11 @@ The log paid off in a way I didn't expect. Several times I asked for something t
 
 Once the code stops being the constraint, the constraint is how fast and how well you can give feedback. The board made feedback easy, which was the whole point, but it also made it too easy. I'd sometimes fire off 20+ ideas in a 10 minute window, and things moved so fast that I stopped thinking them through. I had to course correct a few times, and every time it came down to me asking for conflicting things or not thinking an idea through.
 
-## So where does that leave me?
-
-Over those six weeks my role shifted from writing plans for agents, to writing a PRD and letting them plan, to effectively being a product owner with a board on my phone. I'd move a card, answer a question, playtest a build in the evening, and the team did the rest.
-
-<div class="steps"><div><i>1</i>Writing plans for agents</div><div><i>2</i>Writing a PRD and letting them plan</div><div><i>3</i>Product owner with a board on my phone</div></div>
-
-That doesn't mean I was hands off. I was in it every day, it just made me much more focussed on the outcomes than the how.
-
 ## From hobby project to reality
 
-This is the extreme end, and it was incredibly fun throwing something in one end of the pipe and seeing what came out the other. To take it from hobby project to something I'd trust with a real product, there are a few things I'd add:
+This is the extreme end, and it was incredibly fun throwing something in one end of the pipe and seeing what came out the other. To take it from hobby project to something I'd trust with a real product, there are a few things I'd add.
+
+The first is honesty about what I actually know. I know the shape of the codebase, the architecture, where things live and why, from the docs and the decision log. I don't know the detail, and I couldn't tell you what most of the code says. On a hobby project that's fine. On a production system I'd want a better answer, which is part of what these are for:
 
 <div class="cards" markdown="1">
 
@@ -203,10 +199,16 @@ This is the extreme end, and it was incredibly fun throwing something in one end
 
 None of that changes the basic setup though: a backlog that agents pick up, an agent for each stage, and a human steering from the board.
 
-## What's next
+## So where does that leave me?
 
-The remaining weak link is the machine in my office. If it reboots, or I don't restart a loop, the whole team stops. The next step is hosting all of this so it runs on its own, without me kicking off loops and crons by hand.
+Over those six weeks my role shifted from writing plans for agents, to writing a PRD and letting them plan, to effectively being a product owner with a board on my phone. I'd move a card, answer a question, playtest a build in the evening, and the team did the rest.
 
-I set out to find where the next gains were beyond writing the code. I never planned a factory, I just kept removing whatever was in the way.
+<div class="steps"><div><i>1</i>Writing plans for agents</div><div><i>2</i>Writing a PRD and letting them plan</div><div><i>3</i>Product owner with a board on my phone</div></div>
+
+That doesn't mean I was hands off. I was in it every day, it just made me much more focussed on the outcomes than the how.
+
+The remaining weak link is the machine in my office. If it reboots, or I don't restart a loop, the whole team stops, so the next step is hosting it so it runs on its own.
+
+I set out to find where the next gains were beyond writing the code, and I never planned a factory. I just kept removing whatever was in the way. What surprised me was which skills it leaned on. My engineering experience mattered more than ever, because it decided what got asked for and whether the result held together. But it also forced me to level up on the product side: deciding what was worth building, thinking ideas through before firing them off, and giving feedback clear enough to act on.
 
 *If you're curious about the game itself, here's the [Ink & Bone dev trailer](https://www.youtube.com/watch?v=oxN0Gj8KD1s). The agents made that too.*
