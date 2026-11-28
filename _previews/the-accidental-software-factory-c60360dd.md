@@ -175,9 +175,15 @@ Each status means one thing and has one owner. An agent doesn't need to know wha
 
 Whatever the agents need to work with should have a good CLI or API. That's the reason I built Upswell rather than reaching for an existing tool: I needed something lightweight that my agents had real control over. They drove it through a small command line client, with one command each to list the queue, read an item with its attachments, comment with mockups attached, start work, mark it landed with the commit, and mark everything shipped on release.
 
+### Pave golden paths
+
+Anything done more than a couple of times got written down once, as a skill or a step-by-step guide the agents reuse, instead of being worked out from scratch each time. Releasing, pushing a build to the Steam Deck and working the board are all skills. Adding a new piece of art has a guide covering where the files live, which pipeline to run, the palette and design rules, and a checklist to review the result against. That saves tokens, because the agent isn't rediscovering the process, and it keeps each new sprite consistent with the last.
+
 ### Invest in context
 
-This wasn't a 200 line todo list app. By the end it was around 600,000 lines of code plus all the art, audio and writing above, and the process was working as well at the end as it did at the start. That came down to building up context in the repo to make the agents' lives easier, and documenting decisions as we went rather than leaving them in my head or buried in old sessions. Those 832 decisions are why an agent picking up a card in week six didn't undo something we'd settled in week one.
+This wasn't a 200 line todo list app. By the end it was around 600,000 lines of code plus all the art, audio and writing above, and the process was working as well at the end as it did at the start. That came down to building up context in the repo to make the agents' lives easier, and documenting decisions as we went rather than leaving them in my head or buried in old sessions.
+
+Those 832 decisions paid off in a way I didn't expect. Several times I asked for something that went against a decision we'd made weeks earlier, and instead of just doing it, the agent called me out. It quoted the decision, when we'd made it and why, then asked whether I wanted to reverse it or rethink the idea.
 
 ### Feedback is the new bottleneck, so treat it like one
 
