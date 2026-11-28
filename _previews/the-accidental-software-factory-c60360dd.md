@@ -27,6 +27,8 @@ For this project I deliberately went a level higher. I wrote a detailed PRD (pro
 
 Each night publish a build to my server. Save any questions you have for me until after this release, then message me asking for feedback and send the list of questions for me to answer.</code></pre></div></div>
 
+The prompts in this post are cut down to give a feel for them. The real ones were much longer and more detailed.
+
 That sat alongside a CLAUDE.md setting the engineering standards: work TDD, validate tests pass before and after merging, use a vertical slice architecture so each feature lives together in one place, and keep the code clean, along with all the other guidance I've built up over the last year for getting the best out of coding agents.
 
 ## The nightly release
@@ -37,7 +39,7 @@ The weak spot was feedback. To change direction I had to jump on, stop the loop,
 
 ## Giving the loop a feedback board
 
-I asked a separate Claude session to build a web app along the lines of UserVoice, which I called Upswell. It lets me submit ideas, add comments and screenshots, and move items through statuses from Idea to Planned, In Progress, Committed and Released. I gave the loop an API key and added this to its prompt:
+I asked a separate Claude session to build a web app along the lines of UserVoice, which I called Upswell. It lets me submit ideas, add comments and screenshots, and move items through statuses from Idea to Planned, In Progress, Committed and Released. I gave the loop an API key and added something like this to its prompt:
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>Check for any updated items in our feedback API, comment on them with any questions and action the ones you can, moving them through to In Progress, Merged, and when you release, move them to Released.</code></pre></div></div>
 
