@@ -156,6 +156,10 @@ I asked for a local web editor so a writer could change conversations, cutscenes
 
 <figure><a href="{{site.url}}/images/posts/accidental-software-factory/content-editor.png"><img src="{{site.url}}/images/posts/accidental-software-factory/content-editor.png" alt="The content editor: when a conversation plays, what has to be true first, and the lines themselves, all editable without touching code"></a><figcaption>The content editor: when a conversation plays, what has to be true first, and the lines themselves, all editable without touching code</figcaption></figure>
 
+It also draws every part of the story as a graph, so a writer can see how scenes connect: what plays first, where each choice leads, and what nudges the player along if they stall.
+
+<figure><a href="{{site.url}}/images/posts/accidental-software-factory/story-graph.png"><img src="{{site.url}}/images/posts/accidental-software-factory/story-graph.png" alt="A story graph in the editor: the first morning&#x27;s steps in order, with the replies, nudges and branches hanging off each one"></a><figcaption>A story graph in the editor: the first morning's steps in order, with the replies, nudges and branches hanging off each one</figcaption></figure>
+
 Artists got the same treatment. Generated art lands as Aseprite files, an artist can claim any piece and redraw it by hand, and their version always wins over the generator. None of this ships in the game, and it's built to be removed in a single commit before release.
 
 ### Turn repeatable work into skills
