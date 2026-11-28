@@ -207,16 +207,14 @@ I know the shape of the codebase, the architecture, where things live and why, f
 
 None of that changes the basic setup though: a backlog that agents pick up, an agent for each stage, and a human steering from the board.
 
-## So where does that leave me?
+## Where it goes next
 
-Over those six weeks my role shifted from writing plans for agents, to writing a PRD and letting them plan, to effectively being a product owner with a board on my phone. I'd move a card, answer a question, playtest a build in the evening, and the team did the rest.
+Over those six weeks the role shifted from writing plans for agents, to writing a PRD and letting them plan, to running a board: move a card, answer a question, playtest a build in the evening. I was still in it every day, just focused on outcomes rather than the how.
 
-<div class="steps"><div><i>1</i>Writing plans for agents</div><div><i>2</i>Writing a PRD and letting them plan</div><div><i>3</i>Product owner with a board on my phone</div></div>
+<div class="steps"><div><i>1</i>Writing plans for agents</div><div><i>2</i>Writing a PRD and letting them plan</div><div><i>3</i>Running the board</div></div>
 
-That doesn't mean I was hands off. I was in it every day, it just made me much more focussed on the outcomes than the how.
+Two weak links remain. The first is the machine in my office: if it reboots, or a loop isn't restarted, everything stops, so it needs proper hosting. The second is the cron loops. Waking every agent every 10 minutes to check for changes is clunky. The next version should be event driven, with an Upswell update triggering the right agent the moment a card moves.
 
-There are two weak links left. The first is the machine in my office: if it reboots, or I don't restart a loop, the whole team stops, so it needs hosting somewhere it runs on its own. The second is the cron loops themselves. Waking every agent every 10 minutes to check whether anything has changed is clunky. The next version should be event driven, with an Upswell update triggering the right agent the moment a card moves, rather than agents polling for work.
-
-I set out to take the friction out of the feedback cycle, and I never planned a factory. I just kept removing whatever was in the way. Engineering experience mattered a lot, because it decided what got asked for and whether the result held together. But the process also demanded a step up on the product side. The biggest part was defining the north star early and holding to it, rather than iterating in small steps that drift away from the target. After that it was deciding what was worth building, thinking ideas through before firing them off, and giving feedback clear enough to act on.
+Engineering experience is what kept it holding together. The new skills were on the product side: defining the north star early and holding to it rather than iterating away from it, thinking ideas through before firing them off, and giving feedback clear enough to act on.
 
 *If you're curious about the game itself, here's the [Ink & Bone dev trailer](https://www.youtube.com/watch?v=oxN0Gj8KD1s). The agents made that too.*
