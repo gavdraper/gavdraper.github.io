@@ -9,7 +9,7 @@ featured_image: '/images/hero-images/accidental-software-factory.png'
 
 Over the last 12-18 months, LLMs have enabled, and if I'm honest encouraged, me to ship more side projects than in the previous 10 years combined. The models have got to the point where, for most of what I build, writing the code is pretty much a solved problem. The bottleneck moved to the feedback cycle: how quickly I could see what had been built, decide what should change and get that back to the agents. Removing the friction there was the next logical step.
 
-I've spent a lot of that time working through different harnesses, skills and agent setups, and for the last six weeks I've been running the most complete version of it yet. The project was a cozy pixel art game, but the game isn't really the point. The point is the process it ended up running on, and how each piece of it got added.
+I've spent a lot of that time working through different harnesses, skills and agent setups, and for the last six weeks I've been running the most complete version of it yet. The project was a cozy pixel art game, but the game isn't really the point. The point is the process it ended up running on, and how and why each piece of it got added.
 
 I never set out to build a software factory. I didn't design this process up front, and if you'd shown me the end state at the start I'd have said it was overkill for a side project. It evolved one step at a time. Each time something slowed me down I removed that barrier, and each fix exposed the next one. A few weeks in, that's what I had.
 
