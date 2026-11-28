@@ -47,15 +47,9 @@
 	<link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}">
 
 	<!-- Icons -->
-	<script defer src="https://use.fontawesome.com/releases/v5.1.1/js/solid.js"
-		integrity="sha384-GXi56ipjsBwAe6v5X4xSrVNXGOmpdJYZEEh/0/GqJ3JTHsfDsF8v0YQvZCJYAiGu"
-		crossorigin="anonymous"></script>
-	<script defer src="https://use.fontawesome.com/releases/v5.1.1/js/brands.js"
-		integrity="sha384-0inRy4HkP0hJ038ZyfQ4vLl+F4POKbqnaUB6ewmU4dWP0ki8Q27A0VFiVRIpscvL"
-		crossorigin="anonymous"></script>
-	<script defer src="https://use.fontawesome.com/releases/v5.1.1/js/fontawesome.js"
-		integrity="sha384-NY6PHjYLP2f+gL3uaVfqUZImmw71ArL9+Roi9o+I4+RBqArA2CfW1sJ1wkABFfPe"
-		crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+		integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a"
+		crossorigin="anonymous" referrerpolicy="no-referrer">
 
 	{% if site.data.settings.advanced_settings.custom_styles %}
 	<!-- Custom Styles -->
@@ -128,44 +122,15 @@
 
 
 	<!-- Javascript Assets -->
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js"
+		integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs"
+		crossorigin="anonymous"></script>
 	<script src="{{ '/js/personal-min.js' | relative_url }}"></script>
 
 	{% if site.data.settings.advanced_settings.footer_js %}
 	<!-- Extra Footer JS Code -->
 	{{ site.data.settings.advanced_settings.footer_js }}
 	{% endif %}
-
-	<script>
-		(function() {
-			function activateArticylBanners() {
-				document.querySelectorAll('.articyl-banner').forEach(function(banner) {
-					var variants = banner.querySelectorAll('.articyl-banner__variant');
-					variants.forEach(function(v) { v.classList.remove('is-active'); });
-					if (variants.length > 0) {
-						var idx = Math.floor(Math.random() * variants.length);
-						variants[idx].classList.add('is-active');
-					}
-				});
-			}
-
-			// Run on initial load
-			activateArticylBanners();
-
-			// Re-run after AJAX page swaps
-			var pageEl = document.querySelector('.page');
-			if (pageEl) {
-				new MutationObserver(function(mutations) {
-					for (var i = 0; i < mutations.length; i++) {
-						if (mutations[i].addedNodes.length) {
-							activateArticylBanners();
-							break;
-						}
-					}
-				}).observe(pageEl, { childList: true });
-			}
-		})();
-	</script>
 
 </body>
 

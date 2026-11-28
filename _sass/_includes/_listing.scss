@@ -13,6 +13,14 @@
 	}
 }
 
+.listing--home {
+	margin-top: 40px;
+
+	@include mq(tabletp) {
+		margin-top: 60px;
+	}
+}
+
 .post {
 	position: relative;
 	float: left;

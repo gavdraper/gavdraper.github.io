@@ -6,15 +6,6 @@ header_settings:
   logo_image:
   logo_width: 200
 
-menu_settings:
-  menu_items:
-    - title: "Articles"
-      url: "/"
-    - title: "About"
-      url: "/about"
-    # - title: "Contact"
-    #   url: "/contact"
-
 footer_settings:
   footer_tagline: Gavin Draper's Blog
 
@@ -23,12 +14,6 @@ hero_settings:
 
 post_settings:
   grid_spacing: 10
-
-contact_settings:
-  form_action: "https://formspree.io/mdowkvog"
-  confirmation_url: "/thanks"
-  email_subject: "Contact form submission"
-  send_button_text: "Send Message"
 
 social_settings:
   facebook_url: ""
