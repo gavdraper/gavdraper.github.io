@@ -179,8 +179,6 @@ This wasn't a 200 line todo list app. By the end it was around 600,000 lines of 
 
 Once the code stops being the constraint, the constraint is how fast and how well you can give feedback. The board made feedback easy, which was the whole point, but it also made it too easy. I'd sometimes fire off 20+ ideas in a 10 minute window, and things moved so fast that I stopped thinking them through. I had to course correct a few times, and every time it came down to me asking for conflicting things or not thinking an idea through.
 
-> The tech was never the problem, I was.
-
 ## So where does that leave me?
 
 Over those 2 months my role shifted from writing plans for agents, to writing a PRD and letting them plan, to effectively being a product owner with a board on my phone. I'd move a card, answer a question, playtest a build in the evening, and the team did the rest.
