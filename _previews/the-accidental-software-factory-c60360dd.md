@@ -43,7 +43,7 @@ I asked a separate Claude session to build a web app along the lines of UserVoic
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>Check for any updated items in our feedback API, comment on them with any questions and action the ones you can, moving them through to In Progress and Committed, and when you release, move them to Released.</code></pre></div></div>
 
-Claude absolutely nailed it. It was straight into discussions with me in the comments, and within 5 minutes it had dropped a set of mockup screenshots into one of the items and asked me to pick one. Feedback went from "sit at my desk and stop the loop" to "type it on my phone wherever I am", and the loop picked it up automatically. By this point it was running 10 agents in parallel, and my machine was the limiting factor.
+Claude absolutely nailed it. It was straight into discussions with me in the comments, and within five minutes it had dropped a set of mockup screenshots into one of the items and asked me to pick one. Feedback went from "sit at my desk and stop the loop" to "type it on my phone wherever I am", and the loop picked it up automatically. By this point it was running 10 agents in parallel, and my machine was the limiting factor.
 
 <figure><a href="{{site.url}}/images/posts/accidental-software-factory/upswell.png"><img src="{{site.url}}/images/posts/accidental-software-factory/upswell.png" alt="An item in Upswell: I raise it, Claude suggests options, I pick one, and Claude moves it along and gets on with it" style="display:block;max-width:720px;width:100%;margin:0 auto"></a><figcaption>An item in Upswell: I raise it, Claude suggests options, I pick one, and Claude moves it along and gets on with it</figcaption></figure>
 
@@ -61,7 +61,7 @@ The Idea column has no agent, it's my backlog. Moving a card to Planned is the o
 - **QA agent:** checks the output against what I asked for, makes sure the tests cover it and pass, and runs the full test suite for regressions.
 - **Release agent:** publishes the nightly build and messages me.
 
-Each agent moves the card on when it's done. The release agent runs nightly and everything else runs on a 10 minute cron, with each loop skipping its turn if the previous run is still going. All of it runs on a machine in my office, and I start the loops myself.
+Each agent moves the card on when it's done. The release agent runs nightly and everything else runs on a 10-minute cron, with each loop skipping its turn if the previous run is still going. All of it runs on a machine in my office, and I start the loops myself.
 
 On top of the nightly build, a Telegram bot sent me an update twice a day with what was new and playable, what was in progress, anything that had gone wrong, and screenshots. They were genuinely fun to open while I was doing something else, and each one ended with the most useful thing to playtest if I had ten minutes spare.
 
@@ -93,7 +93,7 @@ So I started watching for useful behaviour as well as mistakes, and adding it to
 
 ## What came out the other end
 
-<div class="stats"><div><b>600k</b><span>lines of code</span></div><div><b>6,600+</b><span>tests</span></div><div><b>9,700</b><span>sprites</span></div><div><b>333k</b><span>words of dialogue</span></div><div><b>832</b><span>recorded decisions</span></div><div><b>~5,000</b><span>commits</span></div></div>
+<div class="stats"><div><b>600k+</b><span>lines of code</span></div><div><b>6,600+</b><span>tests</span></div><div><b>9,700</b><span>sprites</span></div><div><b>333k</b><span>words of dialogue</span></div><div><b>832</b><span>recorded decisions</span></div><div><b>~5,000</b><span>commits</span></div></div>
 
 Code was only part of it. By the end the repo held:
 
@@ -162,7 +162,7 @@ It also draws every part of the story as a graph, so a writer can see how scenes
 
 <figure><a href="{{site.url}}/images/posts/accidental-software-factory/story-graph.png"><img src="{{site.url}}/images/posts/accidental-software-factory/story-graph.png" alt="A story graph in the editor: the first morning&#x27;s steps in order, with the replies, nudges and branches hanging off each one"></a><figcaption>A story graph in the editor: the first morning's steps in order, with the replies, nudges and branches hanging off each one</figcaption></figure>
 
-Artists got the same treatment. Generated art lands as Aseprite files, an artist can claim any piece and redraw it by hand, and their version always wins over the generator. None of this ships in the game, and it's built to be removed in a single commit before release.
+Artists got the same treatment. Art from the pipeline lands as Aseprite files, an artist can claim any piece and redraw it by hand, and their version always wins over the generator. None of this ships in the game, and it's built to be removed in a single commit before release.
 
 ### Turn repeatable work into skills
 
@@ -188,7 +188,7 @@ It also paid off in a way I didn't expect. Several times I asked for something t
 
 ### Feedback becomes the bottleneck
 
-With the code no longer the constraint, the limit was how fast and how well I could give feedback. The board made feedback easy, which was the whole point, but it also made it too easy. I'd sometimes fire off 20+ ideas in a 10 minute window, and things moved so fast that I stopped thinking them through. I had to course correct a few times, and every time it came down to me asking for conflicting things or not thinking an idea through.
+With the code no longer the constraint, the limit was how fast and how well I could give feedback. The board made feedback easy, which was the whole point, but it also made it too easy. I'd sometimes fire off 20+ ideas in a 10-minute window, and things moved so fast that I stopped thinking them through. I had to course-correct a few times, and every time it came down to me asking for conflicting things or not thinking an idea through.
 
 ## From hobby project to reality
 
