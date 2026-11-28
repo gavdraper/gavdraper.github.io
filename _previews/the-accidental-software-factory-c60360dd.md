@@ -15,7 +15,7 @@ I never set out to build a software factory. I didn't design this process up fro
 
 One caveat up front: it's a hobby project with no real users, which is exactly why I could push this further than I would on a production system.
 
-<figure><a href="{{site.url}}/images/posts/accidental-software-factory/ink-and-bone.png"><img src="{{site.url}}/images/posts/accidental-software-factory/ink-and-bone.png" alt="Ink &amp; Bone: I shaped the game, the agents wrote every line of its code"></a><figcaption>Ink &amp; Bone: I shaped the game, the agents wrote every line of its code</figcaption></figure>
+<figure><a href="{{site.url}}/images/posts/accidental-software-factory/ink-and-bone.png"><img src="{{site.url}}/images/posts/accidental-software-factory/ink-and-bone.png" alt="Ink &amp; Bone. I defined the game I wanted and the process and tooling to build it, and the agents wrote the code"></a><figcaption>Ink &amp; Bone. I defined the game I wanted and the process and tooling to build it, and the agents wrote the code</figcaption></figure>
 
 ## Where I started
 
