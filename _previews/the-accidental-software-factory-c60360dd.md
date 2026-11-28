@@ -13,7 +13,7 @@ I've spent a lot of that time working through different harnesses, skills and ag
 
 I never set out to build a software factory. I didn't design this process up front, and if you'd shown me the end state at the start I'd have said it was overkill for a side project. It evolved one step at a time. Each time something slowed me down I removed that barrier, and each fix exposed the next one. A few weeks in, that's what I had.
 
-One caveat up front: it's a hobby project with no real users, which is exactly why I could push this further than I would on a production system.
+One caveat up front: it's a hobby project with no real users, which is why I could push this further than I would on a production system.
 
 <figure><a href="{{site.url}}/images/posts/accidental-software-factory/ink-and-bone.png"><img src="{{site.url}}/images/posts/accidental-software-factory/ink-and-bone.png" alt="Ink &amp; Bone. I defined the game I wanted and the process and tooling to build it, and the agents wrote the code"></a><figcaption>Ink &amp; Bone. I defined the game I wanted and the process and tooling to build it, and the agents wrote the code</figcaption></figure>
 
