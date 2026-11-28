@@ -23,6 +23,7 @@
 	<title>{% if page.url == "/" %}{{ site.data.settings.basic_settings.site_title }}{% else %}{{ page.title }} –
 		{{ site.data.settings.basic_settings.site_title }}{% endif %}</title>
 	<meta name="description" content="{{ page.description }}">
+	{% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">

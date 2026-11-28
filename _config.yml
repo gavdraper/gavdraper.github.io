@@ -7,6 +7,9 @@ collections:
   posts:
     output: true
     permalink: /:year/:month/:day/:title/
+  previews:
+    output: true
+    permalink: /preview/:name/
 
 defaults:
   - scope:
@@ -18,6 +21,13 @@ defaults:
       type: "posts"
     values:
       layout: "post"
+  - scope:
+      path: ""
+      type: "previews"
+    values:
+      layout: "post"
+      sitemap: false
+      noindex: true
 
 markdown: kramdown
 
@@ -44,3 +54,4 @@ exclude:
   - .vscode
   - js/personal.js
   - js/plugins
+  - bin

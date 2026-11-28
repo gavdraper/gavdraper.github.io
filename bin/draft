@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Share-able draft posts.
+#
+#   bin/draft new "My Post Title"     create a draft with a hard-to-guess URL
+#   bin/draft list                    show drafts and their URLs
+#   bin/draft publish <file>          move a draft into _posts with today's date
+#
+# Drafts live in _previews/. They are built to /preview/<name>/ but never appear
+# on the homepage, in pagination or in sitemap.xml, and carry a noindex tag.
+# Anyone with the link can read them, and the source is visible in the
+# public GitHub repo, so don't put anything private in one.
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+SITE_URL=$(sed -n 's/^url: *"\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' _config.yml)
+DIR=_previews
+
+slugify() {
+	printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g'
+}
+
+url_for() {
+	printf '%s/preview/%s/\n' "$SITE_URL" "$(basename "$1" .md)"
+}
+
+case "${1:-}" in
+new)
+	title=${2:?usage: bin/draft new "Post Title"}
+	key=$(od -An -N6 -tx1 /dev/urandom | tr -d ' \n' | cut -c1-8)
+	file="$DIR/$(slugify "$title")-$key.md"
+	cat >"$file" <<EOF
+---
+title: "$title"
+subtitle: ''
+description: ""
+featured_image: ''
+---
+
+Write your post here.
+EOF
+	echo "Created $file"
+	echo "Once pushed, share: $(url_for "$file")"
+	echo "Locally:            http://127.0.0.1:4000/preview/$(basename "$file" .md)/"
+	;;
+
+list)
+	shopt -s nullglob
+	files=("$DIR"/*.md)
+	[ ${#files[@]} -eq 0 ] && { echo "No drafts."; exit 0; }
+	for f in "${files[@]}"; do
+		printf '%-50s %s\n' "$f" "$(url_for "$f")"
+	done
+	;;
+
+publish)
+	src=${2:?usage: bin/draft publish _previews/<file>.md}
+	[ -f "$src" ] || { echo "No such file: $src" >&2; exit 1; }
+	# Drop the random 8-char key from the name
+	name=$(basename "$src" .md | sed -E 's/-[a-z0-9]{8}$//')
+	dest="_posts/$(date +%Y-%m-%d)-$name.md"
+	[ -e "$dest" ] && { echo "Already exists: $dest" >&2; exit 1; }
+	git mv "$src" "$dest" 2>/dev/null || mv "$src" "$dest"
+	# Add a date line to the front matter if there isn't one
+	grep -q '^date:' "$dest" || sed -i "0,/^title:/s//date: $(date '+%Y-%m-%d %H:%M:%S')\n&/" "$dest"
+	echo "Published to $dest (the old preview link will stop working once pushed)"
+	;;
+
+*)
+	sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'
+	exit 1
+	;;
+esac
