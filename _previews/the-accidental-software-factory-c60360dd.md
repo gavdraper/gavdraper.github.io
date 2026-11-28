@@ -126,7 +126,7 @@ Some of those sessions ran for days, but they didn't drag days of history around
 
 ## What made it work
 
-I didn't write the code, but that doesn't mean engineering experience stopped mattering. The agents were very good at building what I asked for. Knowing what to ask for came from years of building software, and it's most of the reason the project still held together at the end. None of the tooling and architecture below came out of an LLM by chance. I deliberately shaped what we were building around the architecture and tools I wanted the game to sit on top of, and asked for them early.
+The agents were very good at building what I asked for, but knowing what to ask for came from years of building software, and that's most of the reason the project still held together at the end. None of the tooling and architecture below came out of an LLM by chance. I deliberately shaped what we were building around the architecture and tools I wanted the game to sit on top of, and asked for them early.
 
 ### Write outcomes, not implementation
 
