@@ -110,7 +110,7 @@ All of it came through nearly 5,000 commits, peaking at 390 in a single day.
 
 ## Where it fell down
 
-Volume isn't the same as quality, and the writing was where that showed most. Scenes were often incoherent with each other, and some of it simply made no sense. The tests could check that every line was wired up and every trigger fired, but not whether the story held together. Because it was written so fast, catching that meant a fairly large manual review to correct it.
+The writing was the weak spot. Scenes were often incoherent with each other, and some of it simply made no sense. The tests could check that every line was wired up and every trigger fired, but not whether the story held together. Because it was written so fast, catching that meant a fairly large manual review to correct it.
 
 ## What did it cost?
 
@@ -176,17 +176,17 @@ Building up context in the repo, and recording decisions as we went rather than 
 
 <div class="log"><code>D-001&nbsp;&nbsp;2026-10-18</code><span>Runs of 12 in-game weeks are the structure</span><code>D-061&nbsp;&nbsp;2026-10-20</code><span>Balance moves to the end of the roadmap</span><code>D-137&nbsp;&nbsp;2026-10-24</code><span>Artists work in Aseprite; a hand-drawn file always wins</span><code>D-269&nbsp;&nbsp;2026-11-02</code><span>Only the first place can take a new lease for now</span><code>D-830&nbsp;&nbsp;2026-11-27</code><span>Floor scrub close-up redrawn at pixel scale</span></div>
 
-The log paid off in a way I didn't expect. Several times I asked for something that went against a decision we'd made weeks earlier, and instead of just doing it, the agent called me out. It quoted the decision, when we'd made it and why, then asked whether I wanted to reverse it or rethink the idea.
+It also paid off in a way I didn't expect. Several times I asked for something that went against a decision we'd made weeks earlier, and instead of just doing it, the agent called me out. It quoted the decision, when we'd made it and why, then asked whether I wanted to reverse it or rethink the idea.
 
-### Feedback is the new bottleneck, so treat it like one
+### Feedback becomes the bottleneck
 
-Once the code stops being the constraint, the constraint is how fast and how well you can give feedback. The board made feedback easy, which was the whole point, but it also made it too easy. I'd sometimes fire off 20+ ideas in a 10 minute window, and things moved so fast that I stopped thinking them through. I had to course correct a few times, and every time it came down to me asking for conflicting things or not thinking an idea through.
+With the code no longer the constraint, the limit was how fast and how well I could give feedback. The board made feedback easy, which was the whole point, but it also made it too easy. I'd sometimes fire off 20+ ideas in a 10 minute window, and things moved so fast that I stopped thinking them through. I had to course correct a few times, and every time it came down to me asking for conflicting things or not thinking an idea through.
 
 ## From hobby project to reality
 
 This is the extreme end, and it was incredibly fun throwing something in one end of the pipe and seeing what came out the other. To take it from hobby project to something I'd trust with a real product, there are a few things I'd add.
 
-The first is honesty about what I actually know. I know the shape of the codebase, the architecture, where things live and why, from the docs and the decision log. I don't know the detail, and I couldn't tell you what most of the code says. On a hobby project that's fine. On a production system I'd want a better answer, which is part of what these are for:
+I know the shape of the codebase, the architecture, where things live and why, from the docs and the decision log. I don't know the detail, and I couldn't tell you what most of the code says. On a hobby project that's fine. On a production system I'd want a better answer, and these would help:
 
 <div class="cards" markdown="1">
 
@@ -209,6 +209,6 @@ That doesn't mean I was hands off. I was in it every day, it just made me much m
 
 There are two weak links left. The first is the machine in my office: if it reboots, or I don't restart a loop, the whole team stops, so it needs hosting somewhere it runs on its own. The second is the cron loops themselves. Waking every agent every 10 minutes to check whether anything has changed is clunky. The next version should be event driven, with an Upswell update triggering the right agent the moment a card moves, rather than agents polling for work.
 
-I set out to find where the next gains were beyond writing the code, and I never planned a factory. I just kept removing whatever was in the way. What surprised me was which skills it leaned on. My engineering experience mattered more than ever, because it decided what got asked for and whether the result held together. But it also forced me to level up on the product side: deciding what was worth building, thinking ideas through before firing them off, and giving feedback clear enough to act on.
+I set out to find where the next gains were beyond writing the code, and I never planned a factory. I just kept removing whatever was in the way. What surprised me was which skills it leaned on. My engineering experience mattered a lot, because it decided what got asked for and whether the result held together. But it also forced me to level up on the product side: deciding what was worth building, thinking ideas through before firing them off, and giving feedback clear enough to act on.
 
 *If you're curious about the game itself, here's the [Ink & Bone dev trailer](https://www.youtube.com/watch?v=oxN0Gj8KD1s). The agents made that too.*
