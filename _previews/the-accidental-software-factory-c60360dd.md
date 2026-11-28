@@ -5,7 +5,7 @@ description: "How a side project's AI loop grew, one removed barrier at a time, 
 featured_image: '/images/hero-images/accidental-software-factory.png'
 ---
 
-<style>.single-post ul{list-style-position:outside;padding-left:1.4em}.single-post li{margin-top:.7em}.single-post li::marker{color:#999}.single-post .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 8px}.single-post .stats div{background:#f4f5f7;border-radius:8px;padding:16px 18px}.single-post .stats b{display:block;font-size:30px;line-height:1.1;color:#2d2f36}.single-post .stats span{display:block;font-size:15px;margin-top:4px}.single-post h3{margin-top:1.6em}.single-post figure{margin:28px 0}.single-post figure img{display:block;margin:0 auto}.single-post figcaption{font-size:15px;line-height:1.5;color:#8a8f98;text-align:center;margin-top:10px}.single-post .excerpt table{width:100%;border-collapse:collapse;font-size:16px}.single-post .excerpt th{text-align:left;font-weight:600;color:#fff;padding:10px}.single-post .excerpt td{border-bottom:1px solid #e3e5e8;padding:10px;vertical-align:top}.single-post .excerpt td:last-child{white-space:nowrap;color:#2d2f36}@media(max-width:600px){.single-post .excerpt td:last-child{white-space:normal}.single-post .excerpt table{font-size:14px}.single-post .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.single-post .stats b{font-size:24px}}</style>
+<style>.single-post ul{list-style-position:outside;padding-left:1.4em}.single-post li{margin-top:.7em}.single-post li::marker{color:#999}.single-post .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 8px}.single-post .stats div{background:#f4f5f7;border-radius:8px;padding:16px 18px}.single-post .stats b{display:block;font-size:30px;line-height:1.1;color:#2d2f36}.single-post .stats span{display:block;font-size:15px;margin-top:4px}.single-post h3{margin-top:1.6em}.single-post figure{margin:28px 0}.single-post figure img{display:block;margin:0 auto}.single-post figcaption{font-size:15px;line-height:1.5;color:#8a8f98;text-align:center;margin-top:10px}.single-post .excerpt table{width:100%;border-collapse:collapse;font-size:16px}.single-post .excerpt th{text-align:left;font-weight:600;color:#fff;padding:10px}.single-post .excerpt td{border-bottom:1px solid #e3e5e8;padding:10px;vertical-align:top}.single-post .excerpt td:last-child{white-space:nowrap;color:#2d2f36}.single-post .stats.four{grid-template-columns:repeat(4,minmax(0,1fr))}.single-post .cards ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.single-post .cards li{background:#f4f5f7;border-radius:8px;padding:16px 18px;margin:0;font-size:17px;line-height:1.55}.single-post .cards li strong{display:block;color:#2d2f36;margin-bottom:4px}.single-post .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}.single-post .steps div{background:#f4f5f7;border-radius:8px;padding:16px 18px;font-size:17px;line-height:1.4;color:#2d2f36;position:relative}.single-post .steps i{display:block;font-style:normal;font-size:13px;font-weight:700;color:#8a8f98;margin-bottom:6px}.single-post .steps div:last-child{background:#2d2f36;color:#fff}.single-post .steps div:last-child i{color:#c9ccd2}@media(max-width:600px){.single-post .stats.four{grid-template-columns:repeat(2,minmax(0,1fr))}.single-post .cards ul,.single-post .steps{grid-template-columns:1fr}.single-post .excerpt td:last-child{white-space:normal}.single-post .excerpt table{font-size:14px}.single-post .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.single-post .stats b{font-size:24px}}</style>
 
 Over the last 12-18 months, AI has enabled me to ship more side projects than in the previous 10 years combined. The models have got to the point where writing the code is no longer the hard part. For most of what I build, it's a solved problem. Which raised the next question: where do the next gains come from?
 
@@ -152,10 +152,9 @@ All of this ran on a personal Claude Ultra plan, with no API billing on top. Mos
 
 For a sense of scale, here's what the Claude Code session logs show. These only cover the last five weeks, because the first week's logs had already been cleared, so the real totals are higher:
 
-- **Over 24 billion tokens** processed, 97% of them read from the prompt cache. Almost all of that was agents re-reading project context they'd already loaded, which the cache makes cheap.
-- **95 million tokens of output.**
-- **140,000 model responses** across 233 sessions, peaking at over 12,000 in a single day.
-- **Opus did most of the work**, around 80% of the output, with Sonnet picking up the smaller fixes.
+<div class="stats four"><div><b>24B+</b><span>tokens processed</span></div><div><b>95M</b><span>output tokens</span></div><div><b>140k</b><span>model responses</span></div><div><b>~80%</b><span>of output from Opus</span></div></div>
+
+97% of those tokens were read from the prompt cache. Almost all of that was agents re-reading project context they'd already loaded, which the cache makes cheap. Sonnet picked up most of the smaller fixes.
 
 ## What made it work
 
@@ -175,13 +174,26 @@ Each status means one thing and has one owner. An agent doesn't need to know wha
 
 Whatever the agents need to work with should have a good CLI or API. That's the reason I built Upswell rather than reaching for an existing tool: I needed something lightweight that my agents had real control over. They drove it through a small command line client, with one command each to list the queue, read an item with its attachments, comment with mockups attached, start work, mark it landed with the commit, and mark everything shipped on release.
 
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight" style="overflow-x:auto"><code>upswell queue                       planned and in-progress items
+upswell show 42                     an item, its comments, attachments
+upswell comment 42 "..." -f a.png   reply with mockups attached
+upswell start 42 "the plan"         move it to In Progress
+upswell landed 42 &lt;commit&gt; "..."    code complete, awaiting release
+upswell ship 1.4.0                  mark the release shipped</code></pre></div></div>
+
 ### Pave golden paths
 
 Anything done more than a couple of times got written down once as a skill the agents reuse, instead of being worked out from scratch each time. Want a new sprite? There's a skill covering where the files live, which pipeline to run, the palette and design rules, the guardrails, and a checklist to review the result against. Releasing, pushing a build to the Steam Deck and working the board are all skills too. That saves tokens, because the agent isn't rediscovering the process, and it keeps each new sprite consistent with the last.
 
 ### Invest in context
 
-This wasn't a 200 line todo list app. By the end it was around 600,000 lines of code plus all the art, audio and writing above, and the process was working as well at the end as it did at the start. That came down to building up context in the repo to make the agents' lives easier, and documenting decisions as we went rather than leaving them in my head or buried in old sessions.
+This wasn't a 200 line todo list app. By the end it was around 600,000 lines of code plus all the art, audio and writing above, and the process was working as well at the end as it did at the start. That came down to building up context in the repo to make the agents' lives easier, and documenting decisions as we went rather than leaving them in my head or buried in old sessions. A few entries from the decision log:
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight" style="overflow-x:auto"><code>D-001  2026-10-18  Runs of 12 in-game weeks are the structure
+D-061  2026-10-20  Balance moves to the end of the roadmap
+D-137  2026-10-24  Artists work in Aseprite; a hand-drawn file always wins
+D-269  2026-11-02  Only the first place can take a new lease for now
+D-830  2026-11-27  Floor scrub close-up redrawn at pixel scale</code></pre></div></div>
 
 Those 832 decisions paid off in a way I didn't expect. Several times I asked for something that went against a decision we'd made weeks earlier, and instead of just doing it, the agent called me out. It quoted the decision, when we'd made it and why, then asked whether I wanted to reverse it or rethink the idea.
 
@@ -193,20 +205,26 @@ Once the code stops being the constraint, the constraint is how fast and how wel
 
 Over those 2 months my role shifted from writing plans for agents, to writing a PRD and letting them plan, to effectively being a product owner with a board on my phone. I'd move a card, answer a question, playtest a build in the evening, and the team did the rest.
 
+<div class="steps"><div><i>1</i>Writing plans for agents</div><div><i>2</i>Writing a PRD and letting them plan</div><div><i>3</i>Product owner with a board on my phone</div></div>
+
 That doesn't mean I was hands off. I was in it every day, it just made me much more focussed on the outcomes than the how.
 
 ## From hobby project to reality
 
 This is the extreme end, and it was incredibly fun throwing something in one end of the pipe and seeing what came out the other. To take it from hobby project to something I'd trust with a real product, there are a handful of smaller things I'd add:
 
+<div class="cards" markdown="1">
+
 - **Gates where they're needed.** The board makes it easy to put a human checkpoint on any move that warrants one, like signing off a plan, reviewing code before it merges or approving a release.
 - **Least privilege.** Each agent only gets the access its column needs. Only the release agent can deploy.
 - **Treat the board as untrusted input.** With real users posting feedback, anything on the board or anything the research agent reads online could try to steer an agent. That's a prompt injection risk.
-- **An audit trail** from card to commit to release, showing which agent did what and why.
-- **Safer releases** with staged rollouts and a rollback path, rather than shipping to everyone every night.
+- **An audit trail.** Every change traceable from card to commit to release, showing which agent did what and why.
+- **Safer releases.** Staged rollouts and a rollback path, rather than shipping to everyone every night.
 - **Limits and alerts.** Budgets, a cap on work in flight, and a heads up when an agent stalls or a loop quietly dies.
 - **Tests for the agents.** If I change a prompt I want to know the agent still behaves.
 - **Someone accountable.** A named human owns every change that goes out.
+
+</div>
 
 None of that changes the basic setup though: a backlog that agents pick up, an agent for each stage, and a human steering from the board.
 
