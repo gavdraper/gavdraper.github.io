@@ -19,9 +19,9 @@ One caveat up front, it's a hobby project with no real users, this let me move m
 
 ## Where I started
 
-My usual process with AI is to iterate on a plan with an agent until I'm happy with it, ending up with a detailed, phased markdown file. I then hand each phase to a sub agent, which works in its own worktree and reviews and tests its changes before merging back to main. I manually kick off each phase, often interrupt the agents whilst watching them work to course correct etc.
+My usual process with AI is to iterate on a plan with an agent until I'm happy with it, ending up with a detailed, phased markdown file. I then hand each phase to a sub agent, which works in its own worktree and reviews and tests its changes before merging back to main. I manually kick off each phase and often interrupt the agents whilst watching them work to course correct etc.
 
-For this project I deliberately went a level higher. I wrote a detailed PRD describing what I wanted to build, and left out the tech stack and implementation details entirely. The PRD described the outcomes, the agents now owned the how with a large degree of autonomy. I then started a loop with a prompt along these lines:
+For this project I deliberately went a level higher. I wrote a detailed PRD describing what I wanted to build, and left out the tech stack and implementation details entirely. The PRD described the outcomes with the agents now owning the how with a large degree of autonomy. I then started a loop with a prompt along these lines:
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>Start a loop. Each iteration, review the PRD and build the next phase of what we don't have yet. If the PRD is complete, review what we have, research online and append improvements you think we should make to the PRD.
 
@@ -33,9 +33,9 @@ The loop sat alongside a CLAUDE.md setting the engineering standards: work TDD, 
 
 ## The nightly release
 
-I ran the loop 24/7 for the first week. The important part of that prompt is the second paragraph. Rather than stopping to ask me things all day, the agent saved its questions and sent them with the nightly build, along with screenshots and a summary of its day. One message a night, then I'd playtest the build and reply. I was genuinely excited to get that message every night. The research it was running often led to additions to the PRD, features I'd not considered which made this even more interesting. 
+I ran the loop 24/7 for the first week. The important part of that prompt is the second paragraph. Rather than stopping to ask me things all day, the agent saved its questions and sent them with the nightly build, along with screenshots and a summary of its day. One message a night, then I'd playtest the build and reply. I was genuinely excited to get that message each night. The research it was running often led to additions to the PRD, features I'd not considered which made this even more interesting. 
 
-The weak spot was feedback. To change direction or do any course corrections I had to jump on, stop the loop, make the change and start it again. The loop was running autonomously and it was delivering new builds to my Steam Deck over the air so, having to be in the office and back at my desk felt like an interruption. A playtest could lead to 20+ tweaks or new ideas I needed a much better path of least resistance to getting this into the "factory". 
+The weak spot was feedback. To change direction or do any course corrections I had to jump on, stop the loop, make the change and start it again. The loop was running autonomously and it was delivering new builds to my SteamDeck over the air so, having to be in the office and back at my desk felt like an interruption. A playtest could lead to 20+ tweaks or new ideas and I needed a much better path of least resistance to getting this into the "factory". 
 
 ## Giving the loop a feedback board
 
@@ -49,7 +49,7 @@ Claude absolutely nailed it. It was straight into discussions with me in the com
 
 ## Agents all the way down
 
-After a couple of weeks I split the single loop up. Instead of one agent doing everything, each status on the board got its own agent, and the board became the hand-off between them. Move a card to Committed and the QA agent picks it up, move it to Merged and the release agent does. It works like a team picking up work items, with me moving cards around on my phone.
+After a couple of weeks I split the single loop up. Instead of one agent doing everything, each status on the board got its own agent, and the board became the hand-off between them. Move a card to Committed and the QA agent picks it up, move it to Merged and the release agent does. It works like a team picking up work items, with me moving cards around on my phone. 
 
 <figure><a href="{{site.url}}/images/posts/accidental-software-factory/loop-to-team.png"><picture><source media="(max-width: 1024px)" srcset="{{site.url}}/images/posts/accidental-software-factory/loop-to-team-mobile.png"><img src="{{site.url}}/images/posts/accidental-software-factory/loop-to-team.png" alt="Agents all the way down: each column on the board has its own agent"></picture></a><figcaption>Agents all the way down: each column on the board has its own agent</figcaption></figure>
 
@@ -89,7 +89,7 @@ It also made each agent easy to improve. When research came back thin, I tuned t
 
 Plenty of the process came from the agents rather than me. They started interacting with me in ways I never planned for.
 
-The mockups were never in a prompt. When I kicked off an early version of the planning agent, I didn't expect it to start posting mockups to Upswell for me to choose from and tagging me for review (I saw the API supported attachments on comments and just started adding screenshots and designs). Once it did, I explicitly added it to the guidelines: this is how I want you to work.
+The mockups were never in a prompt. When I kicked off an early version of the planning agent, I didn't expect it to start posting mockups to Upswell for me to choose from and tagging me for review (It saw the API supported attachments on comments and just started adding screenshots and designs). Once it did, I explicitly added it to the guidelines: this is how I want you to work.
 
 Another time, one of the agents asked if it could make changes to Upswell itself to add a Merged status so it could treat it like a release queue for the release agent.
 
@@ -110,9 +110,9 @@ The process also learned from its own mistakes. Every 10 cycles a review agent w
 
 <figure><a href="{{site.url}}/images/posts/accidental-software-factory/shop-stages.png"><img src="{{site.url}}/images/posts/accidental-software-factory/shop-stages.png" alt="The starting shop as the pipeline draws it: derelict, cleared out, then open for business"></a><figcaption>The starting shop as the pipeline draws it: derelict, cleared out, then open for business</figcaption></figure>
 
-All of it came through nearly 5,000 commits, peaking at 390 in a single day. I remember when I first kicked it off, I forgot about it for a period then when I signed in to GitHub and saw 250 commits raised that day and jumped straight to the assumption that something had gone very wrong.
+All of it came through nearly 5,000 commits, peaking at 390 in a single day. I remember when I first kicked it off, I forgot about it for a period then when I signed in to GitHub and saw 250 commits raised that day I jumped straight to the assumption that something had gone very wrong.
 
-Once the loop was running, my workflow became a playtest and feedback session each evening, followed by a minor check in first thing each morning to check everything was still running (1-3 hours a day it the most). Using LLMs the way I normally do, I'm confident it would have taken at least 2-3 times as long. Without LLMs at all, it's not something I could have taken on as a hobby project, my guess would be well over a year.
+Once the loop was running, my workflow for the last 6 weeks became a playtest and feedback session each evening, followed by a minor check in first thing each morning to check everything was still running (1-3 hours a day it the most). Using LLMs the way I used to, I'm confident it would have taken at least 2-3 times as long. Without LLMs at all, it's not something I could have taken on as a hobby project, my guess would be well over a year.
 
 ## Where it fell down
 
@@ -128,7 +128,7 @@ For a sense of scale, here are Claude Code's own usage stats for the period.
 
 97% of those tokens were read from the prompt cache. Almost all of that was agents re-reading project context they'd already loaded, which the cache makes cheap. Opus 5.5 did most of the work, and the longest session ran for nearly three days straight.
 
-The orchestrating session was told to stay lean and hand the real work to sub agents. Each one started with a clean context, did one job and reported back a short summary. That kept every context small and focused, which kept the agents sharp and the costs down, auto compact kept the orchestration context in line when needed but it grew so little with everything being delegated it rarely became a problem. 
+The orchestrating session was told to stay lean and hand the real work to sub agents. Each one started with a clean context, did one job and reported back a short summary. That kept every context small and focused, which kept the agents sharp and the costs down. Auto compact kept the orchestration context in line when needed but it grew so little with everything being delegated it rarely became a problem. 
 
 ## What made it work
 
@@ -167,7 +167,7 @@ Artists got the same treatment. Art from the pipeline lands as Aseprite files, a
 
 ### Turn repeatable work into skills
 
-Anything done more than a couple of times got written down once as a skill or a script, instead of being worked out from scratch each time. Want a new sprite? There's a skill covering where the files live, which pipeline to run, the palette and design rules, the guardrails, and a checklist to review the result against. Releasing, pushing a build to the Steam Deck and working the board are skills too, and committing, testing and taking screenshots are single commands. That saves tokens, because the agent isn't rediscovering the process, and it keeps each new sprite consistent with the last.
+Anything done more than a couple of times got written down once as a skill or a script, instead of being worked out from scratch each time. Want a new sprite? There's a skill covering where the files live, which pipeline to run, the palette and design rules, the guardrails, and a checklist to review the result against. Releasing a build to the Steam Deck and working the board are skills too, and committing, testing and taking screenshots are single commands. That saves tokens, because the agent isn't rediscovering the process, and it keeps each new sprite consistent with the last.
 
 ### Test the actual game
 
@@ -177,7 +177,6 @@ Unit tests weren't enough on their own, so I asked for:
 - **Playthroughs:** the game played with a simulated controller as part of the full test run.
 - **Soak tests:** a bot plays the real game for hours, logging memory, frame times and errors.
 - **Simulations:** a fast-forward of the economy with bot players, to spot pacing problems weeks into a run.
-- **A flaky test register:** a test can only be marked flaky with evidence of it failing twice, so a red run never gets waved through.
 
 The skills were built with context on what levels of tests to run at which points in the process. The Simulation and Soak tests are very intense so those ones run nightly and will raise fixes or questions for me if any issues are found.
 
