@@ -1,5 +1,6 @@
 ---
 title: "The Accidental Software Factory"
+date: 2026-11-29 00:00:00
 subtitle: ''
 description: "How a side project's AI loop grew, one removed barrier at a time, into a team of agents working a board I ran from my phone"
 featured_image: '/images/hero-images/accidental-software-factory.png'
@@ -117,6 +118,8 @@ Once the loop was running, my workflow for the last 6 weeks became a playtest an
 ## Where it fell down
 
 The writing was the weak spot. Scenes were often incoherent with each other, and some of it simply made no sense. The tests could check that every line was wired up and every trigger fired, but not whether the story held together. Because it was written so fast, catching that meant a fairly large manual review to correct it. I built additional tooling to support here so complete stories could be extracted as a single script and be reviewed by myself and an LLM as one unit.
+
+I've no doubt there's some bloat in the code as well. It hasn't affected how quickly we could build on it or the end result, though. The line count isn't a brag, it's there to show the project got large enough to prove the process holds up at real scale.
 
 ## What did it cost?
 
