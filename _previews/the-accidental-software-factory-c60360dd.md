@@ -7,43 +7,43 @@ featured_image: '/images/hero-images/accidental-software-factory.png'
 
 <style>.single-post ul{list-style-position:outside;padding-left:1.4em}.single-post li{margin-top:.7em}.single-post li::marker{color:#999}.single-post .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 8px}.single-post .stats div{background:#f4f5f7;border-radius:8px;padding:16px 18px}.single-post .stats b{display:block;font-size:30px;line-height:1.1;color:#2d2f36}.single-post .stats span{display:block;font-size:15px;margin-top:4px}.single-post h3{margin-top:1.6em}.single-post figure{margin:28px 0}.single-post figure img{display:block;margin:0 auto}.single-post figcaption{font-size:15px;line-height:1.5;color:#8a8f98;text-align:center;margin-top:10px}.single-post .excerpt table{width:100%;border-collapse:collapse;font-size:16px}.single-post .excerpt th{text-align:left;font-weight:600;color:#fff;padding:10px}.single-post .excerpt td{border-bottom:1px solid #e3e5e8;padding:10px;vertical-align:top}.single-post .excerpt td:last-child{white-space:nowrap;color:#2d2f36}.single-post .stats.four{grid-template-columns:repeat(4,minmax(0,1fr))}.single-post .cards ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.single-post .cards li{background:#f4f5f7;border-radius:8px;padding:16px 18px;margin:0;font-size:17px;line-height:1.55}.single-post .cards li strong{display:block;color:#2d2f36;margin-bottom:4px}.single-post .steps{display:flex;gap:30px;margin:24px 0}.single-post .steps div{flex:1;background:#f4f5f7;border-radius:8px;padding:14px 16px;font-size:16px;line-height:1.4;color:#2d2f36;position:relative;display:flex;align-items:center;gap:12px}.single-post .steps i{flex:none;width:26px;height:26px;border-radius:50%;background:#2d2f36;color:#fff;font-style:normal;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}.single-post .steps div:not(:last-child)::after{content:"\2192";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:#8a8f98;font-size:16px}.single-post .log{background:#272822;border-radius:4px;padding:20px 24px;margin:24px 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 28px;align-items:baseline}.single-post .log code{font-family:Menlo,Consolas,monospace;font-size:14px;color:#f8f8f2;background:none;padding:0;white-space:nowrap}.single-post .log span{font-size:15px;line-height:1.45;color:#a9ab9f}@media(max-width:900px){.single-post .stats.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.single-post .steps{flex-direction:column;gap:24px}.single-post .steps div:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-22px;transform:translateX(-50%)}.single-post h3{font-size:19px;line-height:1.3}.single-post .log{grid-template-columns:minmax(0,1fr);gap:0;padding:16px 18px}.single-post .log code{white-space:normal;overflow-wrap:anywhere;margin-top:10px}.single-post .log code:first-child{margin-top:0}.single-post .excerpt thead{display:none}.single-post .excerpt tr{display:block;padding:10px 0;border-bottom:1px solid #e3e5e8}.single-post .excerpt td{display:block;border:0;padding:2px 10px}.single-post .excerpt td:last-child{font-weight:600}.single-post .stats.four{grid-template-columns:repeat(2,minmax(0,1fr))}.single-post .cards ul{grid-template-columns:1fr}.single-post .excerpt td:last-child{white-space:normal}.single-post .excerpt table{font-size:14px}.single-post .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.single-post .stats b{font-size:24px}}</style>
 
-Over the last 12-18 months, LLMs have enabled, and if I'm honest encouraged, me to ship more side projects than in the previous 10 years combined. The models have got to the point where, for most of what I build, writing the code is pretty much a solved problem. The bottleneck moved to the feedback cycle: how quickly I could see what had been built, decide what should change and get that back to the agents. Removing the friction there was the next logical step.
+Over the last 12-18 months, LLMs have enabled, and if I'm honest encouraged, me to ship more side projects than in the previous 10 years combined. The models have got to the point where for most of what I build writing the code is a solved problem. The bottleneck moved to the feedback cycle, how quickly I could see what had been built, decide what should change and get that back to the agents. Removing this friction was the next logical step.
 
 I've spent a lot of that time working through different harnesses, skills and agent setups, and for the last six weeks I've been running the most complete version of it yet. The project was a cozy pixel art game, but this post is about the process it ended up running on, and how and why each piece of it got added.
 
-I never set out to build a software factory. I didn't design this process up front, and if you'd shown me the end state at the start I'd have said it was overkill for a side project. It evolved one step at a time. Each time something slowed me down I removed that barrier, and each fix exposed the next one. A few weeks in, that's what I had.
+I never set out to build a software factory. I didn't design this process up front, and if you'd shown me the end state at the start it would have looked like massive overkill. It evolved one step at a time, Each time something slowed me down I set about removing that pain point. 
 
-One caveat up front: it's a hobby project with no real users, which is why I could push this further than I would on a production system.
+One caveat up front, it's a hobby project with no real users, this let me move much faster with a high risk appetite than I would have been able to elsewhere.
 
-<figure><a href="{{site.url}}/images/posts/accidental-software-factory/ink-and-bone.png"><img src="{{site.url}}/images/posts/accidental-software-factory/ink-and-bone.png" alt="Ink &amp; Bone. I defined the game I wanted and the process and tooling to build it, and the agents wrote the code"></a><figcaption>Ink &amp; Bone. I defined the game I wanted and the process and tooling to build it, and the agents wrote the code</figcaption></figure>
+<figure><a href="{{site.url}}/images/posts/accidental-software-factory/ink-and-bone.png"><img src="{{site.url}}/images/posts/accidental-software-factory/ink-and-bone.png" alt="Ink &amp; Bone. I defined the game I wanted and the process and tooling to build it, and the agents wrote the code"></a><figcaption>6 Weeks Later, a playable game....</figcaption></figure>
 
 ## Where I started
 
-My usual process with AI is to iterate on a plan with an agent until I'm happy with it, ending up with a detailed, phased markdown file. I then hand each phase to a sub agent, which works in its own worktree and reviews and tests its changes before merging back to main.
+My usual process with AI is to iterate on a plan with an agent until I'm happy with it, ending up with a detailed, phased markdown file. I then hand each phase to a sub agent, which works in its own worktree and reviews and tests its changes before merging back to main. I manually kick off each phase, often interrupt the agents whilst watching them work to course correct etc.
 
-For this project I deliberately went a level higher. I wrote a detailed PRD (product requirements document) describing what I wanted to build, and left out the tech stack and implementation details entirely. The PRD described the outcomes, the agents owned the how. I then started a loop with a prompt along these lines:
+For this project I deliberately went a level higher. I wrote a detailed PRD describing what I wanted to build, and left out the tech stack and implementation details entirely. The PRD described the outcomes, the agents now owned the how with a large degree of autonomy. I then started a loop with a prompt along these lines:
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>Start a loop. Each iteration, review the PRD and build the next phase of what we don't have yet. If the PRD is complete, review what we have, research online and append improvements you think we should make to the PRD.
 
-Each night publish a build to my server. Save any questions you have for me until after this release, then message me asking for feedback and send the list of questions for me to answer.</code></pre></div></div>
+Each night publish a build to my server. Save any questions you have for me until after this release, then message me asking for feedback along with the questions you want answered</code></pre></div></div>
 
 The prompts in this post are cut down to give a feel for them. The real ones were much longer and more detailed.
 
-That sat alongside a CLAUDE.md setting the engineering standards: work TDD, validate tests pass before and after merging, use a vertical slice architecture so each feature lives together in one place, and keep the code clean, along with all the other guidance I've built up over the last year for getting the best out of coding agents.
+The loop sat alongside a CLAUDE.md setting the engineering standards: work TDD, validate tests pass before and after merging, use a vertical slice architecture so each feature lives together in one place, and keep the code clean, along with all the other guidance I've built up over the last year for getting the best out of coding agents.
 
 ## The nightly release
 
-I ran the loop 24/7 for the first week. The important part of that prompt is the second paragraph. Rather than stopping to ask me things all day, the agent saved its questions and sent them with the nightly build, along with screenshots and a summary of its day. One message a night, then I'd playtest the build and reply. I was excited to get that message every night.
+I ran the loop 24/7 for the first week. The important part of that prompt is the second paragraph. Rather than stopping to ask me things all day, the agent saved its questions and sent them with the nightly build, along with screenshots and a summary of its day. One message a night, then I'd playtest the build and reply. I was genuinely excited to get that message every night. The research it was running often led to additions to the PRD, features I'd not considered which made this even more interesting. 
 
-The weak spot was feedback. To change direction I had to jump on, stop the loop, make the change and start it again. That's friction, and removing it was the next step.
+The weak spot was feedback. To change direction or do any course corrections I had to jump on, stop the loop, make the change and start it again. The loop was running autonomously and it was delivering new builds to my Steam Deck over the air so, having to be in the office and back at my desk felt like an interruption. A playtest could lead to 20+ tweaks or new ideas I needed a much better path of least resistance to getting this into the "factory". 
 
 ## Giving the loop a feedback board
 
-I asked a separate Claude session to build a web app along the lines of UserVoice, which I called Upswell. It lets me submit ideas, add comments and screenshots, and move items through statuses from Idea to Planned, In Progress, Committed and Released. I gave the loop an API key and added something like this to its prompt:
+I asked a separate Claude session to build a web app along the lines of UserVoice, which I called Upswell. It lets me submit ideas, add comments, screenshots, and move items through statuses from Idea to Planned, In Progress, Committed and Released. I gave the loop an API key and added something like this to its prompt:
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>Check for any updated items in our feedback API, comment on them with any questions and action the ones you can, moving them through to In Progress and Committed, and when you release, move them to Released.</code></pre></div></div>
 
-Claude absolutely nailed it. It was straight into discussions with me in the comments, and within five minutes it had dropped a set of mockup screenshots into one of the items and asked me to pick one. Feedback went from "sit at my desk and stop the loop" to "type it on my phone wherever I am", and the loop picked it up automatically. By this point it was running 10 agents in parallel, and my machine was the limiting factor.
+Claude absolutely nailed it. It was straight into discussions with me in the comments, and within five minutes it had dropped a set of mockup screenshots into one of the items and asked me to pick one. Feedback went from "sit at my desk and stop the loop" to "type it on my phone wherever I am", and the loop picked it up automatically. By this point it was running 10 agents in parallel, and my machine was the limiting factor. To make the high level of autonomy work with changes flowing quickly from idea to production the test automation was something that was baked in from the start and ended up being the limit for my single machine agent loop, how many test packs could I run in parallel before the machine maxed out (About 10).
 
 <figure><a href="{{site.url}}/images/posts/accidental-software-factory/upswell.png"><img src="{{site.url}}/images/posts/accidental-software-factory/upswell.png" alt="An item in Upswell: I raise it, Claude suggests options, I pick one, and Claude moves it along and gets on with it" style="display:block;max-width:720px;width:100%;margin:0 auto"></a><figcaption>An item in Upswell: I raise it, Claude suggests options, I pick one, and Claude moves it along and gets on with it</figcaption></figure>
 
@@ -53,54 +53,56 @@ After a couple of weeks I split the single loop up. Instead of one agent doing e
 
 <figure><a href="{{site.url}}/images/posts/accidental-software-factory/loop-to-team.png"><picture><source media="(max-width: 1024px)" srcset="{{site.url}}/images/posts/accidental-software-factory/loop-to-team-mobile.png"><img src="{{site.url}}/images/posts/accidental-software-factory/loop-to-team.png" alt="Agents all the way down: each column on the board has its own agent"></picture></a><figcaption>Agents all the way down: each column on the board has its own agent</figcaption></figure>
 
-The Idea column has no agent, it's my backlog. Moving a card to Planned is the one manual step, and it's the decision that matters most: this is worth building. From there:
+The Idea column has no agent, it's my backlog. Moving a card to Planned is the one manual step, and it's the decision that then starts the loop. From there:
 
 - **Planning agent:** asks questions in the comments, often posts mockups for me to choose from, and we go back and forth until I pick one. If there's a clear path from the outset it moves the card straight to In Progress.
-- **Research agent:** runs alongside planning when asked, going off to find out how other people have solved a problem and coming back with ranked, cited findings.
+- **Research agent:** runs alongside planning when asked, going off to find out how other people have solved a problem and coming back with ranked, cited findings. I also had this researching similar games, reading reviews and bringing back suggestions to ensure we mitigate negative feedback elsewhere.
 - **Build agents:** a loop running up to 10 sub agents in parallel, each in its own worktree, working TDD.
 - **QA agent:** checks the output against what I asked for, makes sure the tests cover it and pass, and runs the full test suite for regressions.
-- **Release agent:** publishes the nightly build and messages me.
+- **Release agent:** ensures all the tests pass (Runs a much larger test pack than required of the agents up to this point), publishes the nightly build and messages me.
 
-Each agent moves the card on when it's done. The release agent runs nightly and everything else runs on a 10-minute cron, with each loop skipping its turn if the previous run is still going. All of it runs on a machine in my office, and I start the loops myself.
+Each agent moves the card on when it's done. The release agent runs nightly and everything else runs on a 10-minute cron, with each loop skipping its turn if the previous run is still going or all our agent slots are taken. All of it runs on a machine in my office, and I start the initial loops myself.
 
-On top of the nightly build, a Telegram bot sent me an update twice a day with what was new and playable, what was in progress, anything that had gone wrong, and screenshots. They were genuinely fun to open while I was doing something else, and each one ended with the most useful thing to playtest if I had ten minutes spare.
+On top of the nightly build, a Telegram bot sends me an update twice a day with what's new and playable, what's in progress, anything that's gone wrong, and screenshots. They were fun to open while I was doing something else, and each one ended with suggestions for something to playtest if I had ten minutes spare.
 
 <figure><a href="{{site.url}}/images/posts/accidental-software-factory/telegram-update.png"><img src="{{site.url}}/images/posts/accidental-software-factory/telegram-update.png" style="max-width:380px;width:100%;border-radius:12px" alt="A twice-daily update from the Telegram bot: what&#x27;s new, what&#x27;s in progress, what&#x27;s broken, and what to playtest next"></a><figcaption>A twice-daily update from the Telegram bot: what's new, what's in progress, what's broken, and what to playtest next</figcaption></figure>
 
 ## Why so many agents?
 
-I could have kept one big agent doing everything. Splitting it up meant each agent could be small and repeatable, focused and tuned for one job.
+I could have kept one big agent doing everything. Splitting it up meant each agent could be small, repeatable, focused and tuned for one job.
 
-The research agent had a well defined flow of its own: it kept its citations, a record of the research it had already read and the searches it had already run, a list of places not to go, and instructions for ranking what it found. Dangerous Dave on Reddit with one post to his name is not the same as an in-depth article from a respected industry site, and the agent needed to know that. None of that belongs in the build agent's head, and stuffing it all into one prompt would have made every job worse.
+The research agent had a well defined flow of its own, it kept its citations, a record of the research it had already read and the searches it had already run, a list of places not to go, and instructions for ranking what it found. Dangerous Dave on Reddit with one post to his name is not the same as an in-depth article from a respected industry site. None of that belongs in the build agent's head, and stuffing it all into one prompt would have made every job worse and burned a lot of additional tokens with context bloat.
 
-When I asked why players drift away from cozy games after the first few weeks, it came back with a report built on Steam achievement stats, review samples and academic papers. Every claim had a citation, there was a table ranking each recommendation by how strong the evidence was, and it was upfront about its limits: Reddit couldn't be accessed, some samples were tiny, and in its own words the findings were "strong direction, not proof".
+When I asked why players drift away from cozy games after the first few weeks, it came back with a report built on Steam achievement stats, review samples and social media posts. Every claim had a citation, there was a table ranking each recommendation by how strong the evidence was.
 
-<figure class="excerpt"><table><thead><tr><th>Recommendation</th><th>Strength of evidence</th></tr></thead><tbody><tr><td>Read the play data and run outside playtests before building more</td><td>Strong need</td></tr><tr><td>A long tattoo across several visits for regulars you already know</td><td>Medium, untested in games</td></tr><tr><td>Let late-game money visibly improve the street</td><td>Weak, inferred</td></tr></tbody></table><figcaption>An excerpt from the research agent's report, which ranked every recommendation by how strong the evidence behind it was</figcaption></figure>
+<figure class="excerpt">
+<table><thead>
+<tr><th>Finding</th><th>Strength of evidence</th></tr></thead><tbody>
+<tr><td>Game loop leaves no reason to return after x hours</td><td>Strong</td></tr>
+<tr><td>Game loop not fun</td><td>Medium</td></tr>
+<tr><td>Late game money has no purpose</td><td>Weak</td></tr>
+</tbody></table><figcaption>An excerpt from the research agent's report, which ranked every finding by how strong the evidence behind it was</figcaption></figure>
 
 It also made each agent easy to improve. When research came back thin, I tuned the research agent. When QA let something through, I tuned QA, without worrying about what else the change might break.
 
 ## A lot of it emerged
 
-Plenty of the process came from the agents rather than me. They started interacting with me in ways I never planned for, and almost all of it was positive.
+Plenty of the process came from the agents rather than me. They started interacting with me in ways I never planned for.
 
-The mockups were never in a prompt. When I kicked off an early version of the planning agent, I didn't expect it to start posting mockups to Upswell for me to choose from and tagging me for review. Once it did, I explicitly added it to the guidelines: this is how I want you to work.
+The mockups were never in a prompt. When I kicked off an early version of the planning agent, I didn't expect it to start posting mockups to Upswell for me to choose from and tagging me for review (I saw the API supported attachments on comments and just started adding screenshots and designs). Once it did, I explicitly added it to the guidelines: this is how I want you to work.
 
-Another time, one of the agents asked if it could make changes to Upswell itself to add a Merged status, for work that was in main but not yet released, because it had found a gap in its workflow. It was right, so I said yes.
+Another time, one of the agents asked if it could make changes to Upswell itself to add a Merged status so it could treat it like a release queue for the release agent.
 
-The process also learned from its own mistakes. Every few cycles a review agent wrote a retro, and anything that went wrong became a rule. Early on, the orchestrator force-removed some agents' worktrees without checking them and lost work. The retro turned that into a rule (back up any dirty worktree before removing it) and a git hook that logs every checkout so it couldn't quietly happen again. By the end the repo's tools folder held over a hundred scripts like that, and the agents wrote every one of them.
-
-So I started watching for useful behaviour as well as mistakes, and adding it to the guidelines when I saw it.
+The process also learned from its own mistakes. Every 10 cycles a review agent wrote a retro, and anything that went wrong became a rule. Early on, the orchestrator force-removed some agents' worktrees without checking them and lost work. The retro turned that into a rule (back up any dirty worktree before removing it) and a git hook that logs every checkout so it couldn't quietly happen again. By the end the repo's tools folder held over a hundred scripts like that, and the agents wrote every one of them.
 
 ## What came out the other end
 
 <div class="stats"><div><b>600k+</b><span>lines of code</span></div><div><b>6,600+</b><span>tests</span></div><div><b>9,700</b><span>sprites</span></div><div><b>333k</b><span>words of dialogue</span></div><div><b>832</b><span>recorded decisions</span></div><div><b>~5,000</b><span>commits</span></div></div>
 
-Code was only part of it. By the end the repo held:
-
-- **Game code:** 470,000 lines of GDScript, 169,000 of them tests, with over 6,600 test cases.
-- **An art pipeline:** no image generation models. The agents built a scripted pipeline that models things in Blender and renders them down to pixel sprites on a fixed 71 colour palette, with Aseprite files as the editable source. That's 223 Python scripts (95,000 lines), 236 Blender files and 2,190 Aseprite files, producing around 9,700 sprites, 68 characters and 215 tattoo flash designs. The whole art set rebuilds from source in a few minutes.
+- **Game code:** 470,000 lines of GDScript, 169,000 lines of tests, with over 6,600 test cases.
+- **An art pipeline:** The agents built a scripted pipeline that models things in Blender and renders them down to pixel sprites on a fixed 71 colour palette, with Aseprite files as the editable source. That's 223 Python scripts (95,000 lines), 236 Blender files and 2,190 Aseprite files, producing around 9,700 sprites, 68 characters and 215 tattoo flash designs. The whole art set rebuilds from source in a few minutes.
 - **Audio:** music and sound effects generated in code, no samples. 20 scripts produce all 264 sound files.
-- **Writing:** 333,000 words of dialogue across 240 files, which is several novels' worth.
+- **Writing:** 333,000 words of dialogue across 240 files.
 - **Tooling:** around 40,000 more lines of Python and shell for builds, releases, the board, tracking flaky tests and pushing builds to my Steam Deck.
 - **Decisions:** 832 numbered, dated decisions, each with its reasoning, from D-001 on day one ("Runs of 12 in-game weeks are the structure") to D-832 the day before I wrote this. Alongside those sat 101 design docs and 163 review write-ups.
 
@@ -108,33 +110,30 @@ Code was only part of it. By the end the repo held:
 
 <figure><a href="{{site.url}}/images/posts/accidental-software-factory/shop-stages.png"><img src="{{site.url}}/images/posts/accidental-software-factory/shop-stages.png" alt="The starting shop as the pipeline draws it: derelict, cleared out, then open for business"></a><figcaption>The starting shop as the pipeline draws it: derelict, cleared out, then open for business</figcaption></figure>
 
-All of it came through nearly 5,000 commits, peaking at 390 in a single day.
+All of it came through nearly 5,000 commits, peaking at 390 in a single day. I remember when I first kicked it off, I forgot about it for a period then when I signed in to GitHub and saw 250 commits raised that day and jumped straight to the assumption that something had gone very wrong.
 
-My side of it fitted into evenings over just over six weeks. Using LLMs the way I normally do, I'm confident it would have taken at least twice as long. Without LLMs at all, it's not something I could have taken on as a hobby project. I'd guess well over a year.
+Once the loop was running, my workflow became a playtest and feedback session each evening, followed by a minor check in first thing each morning to check everything was still running (1-3 hours a day it the most). Using LLMs the way I normally do, I'm confident it would have taken at least 2-3 times as long. Without LLMs at all, it's not something I could have taken on as a hobby project, my guess would be well over a year.
 
 ## Where it fell down
 
-The writing was the weak spot. Scenes were often incoherent with each other, and some of it simply made no sense. The tests could check that every line was wired up and every trigger fired, but not whether the story held together. Because it was written so fast, catching that meant a fairly large manual review to correct it.
+The writing was the weak spot. Scenes were often incoherent with each other, and some of it simply made no sense. The tests could check that every line was wired up and every trigger fired, but not whether the story held together. Because it was written so fast, catching that meant a fairly large manual review to correct it. I built additional tooling to support here so complete stories could be extracted as a single script and be reviewed by myself and an LLM as one unit.
 
 ## What did it cost?
 
 All of this ran on a personal Claude Ultra plan, with no API billing on top. Most weeks the agents were running close to 24/7, and I only hit the weekly usage limit a couple of times, usually within 24 hours of it resetting anyway.
 
-For a sense of scale, here are Claude Code's own usage stats for the period. A couple of small side projects ran alongside, but almost all of it was this:
+For a sense of scale, here are Claude Code's own usage stats for the period.
 
 <div class="stats four"><div><b>60.7B</b><span>tokens processed</span></div><div><b>232M</b><span>output tokens</span></div><div><b>394</b><span>sessions</span></div><div><b>46 / 49</b><span>days active</span></div></div>
 
 97% of those tokens were read from the prompt cache. Almost all of that was agents re-reading project context they'd already loaded, which the cache makes cheap. Opus 5.5 did most of the work, and the longest session ran for nearly three days straight.
 
-Some of those sessions ran for days, but they didn't drag days of history around with them. The orchestrating session was told to stay lean and hand the real work to sub agents. Each one started with a clean context, did one job and reported back a short summary. That kept every context small and focused, which kept the agents sharp and the costs down.
+The orchestrating session was told to stay lean and hand the real work to sub agents. Each one started with a clean context, did one job and reported back a short summary. That kept every context small and focused, which kept the agents sharp and the costs down, auto compact kept the orchestration context in line when needed but it grew so little with everything being delegated it rarely became a problem. 
 
 ## What made it work
 
-The agents were very good at building what I asked for, but knowing what to ask for came from years of building software, and that's most of the reason the project still held together at the end. None of the tooling and architecture below came out of an LLM by chance. I deliberately shaped what we were building around the architecture and tools I wanted the game to sit on top of, and asked for them early.
+The agents were very good at building what I asked for but I very much had to ensure what I was asking for was sustainable. Had I not have focussed on automation, reusable tools, skills, scoped agents, documentation and a clean architecture that was designed for agents (Vertical slice really helped here) then by the time the project got to half the size it is now things would have ground to a halt.
 
-### Describe the outcome
-
-The PRD said what to build and nothing about how. That kept my attention on the thing I'm best placed to judge, whether the game is right, and left the agents to own the code.
 
 ### Batch your touchpoints
 
@@ -164,7 +163,7 @@ It also draws every part of the story as a graph, so a writer can see how scenes
 
 <figure><a href="{{site.url}}/images/posts/accidental-software-factory/story-graph.png"><img src="{{site.url}}/images/posts/accidental-software-factory/story-graph.png" alt="A story graph in the editor: the first morning&#x27;s steps in order, with the replies, nudges and branches hanging off each one"></a><figcaption>A story graph in the editor: the first morning's steps in order, with the replies, nudges and branches hanging off each one</figcaption></figure>
 
-Artists got the same treatment. Art from the pipeline lands as Aseprite files, an artist can claim any piece and redraw it by hand, and their version always wins over the generator. None of this ships in the game, and it's built to be removed in a single commit before release.
+Artists got the same treatment. Art from the pipeline lands as Aseprite files, an artist can claim any piece and redraw it by hand, and their version always wins over the generator. 
 
 ### Turn repeatable work into skills
 
@@ -174,11 +173,13 @@ Anything done more than a couple of times got written down once as a skill or a 
 
 Unit tests weren't enough on their own, so I asked for:
 
-- **Screenshot tests:** Steam Deck screenshots rendered from the real game, with automated checks such as a character's name tag never being hidden behind the HUD.
+- **Screenshot tests:** Screenshots rendered from the real game, with automated checks such as a character's name tag never being hidden behind the HUD.
 - **Playthroughs:** the game played with a simulated controller as part of the full test run.
 - **Soak tests:** a bot plays the real game for hours, logging memory, frame times and errors.
 - **Simulations:** a fast-forward of the economy with bot players, to spot pacing problems weeks into a run.
 - **A flaky test register:** a test can only be marked flaky with evidence of it failing twice, so a red run never gets waved through.
+
+The skills were built with context on what levels of tests to run at which points in the process. The Simulation and Soak tests are very intense so those ones run nightly and will raise fixes or questions for me if any issues are found.
 
 ### Write decisions down
 
@@ -188,20 +189,20 @@ Building up context in the repo, and recording decisions as we went rather than 
 
 Several times I asked for something that went against a decision we'd made weeks earlier, and instead of just doing it, the agent called me out. It quoted the decision, when we'd made it and why, then asked whether I wanted to reverse it or rethink the idea.
 
-### Feedback becomes the bottleneck
+### Me thinking things through became the bottleneck
 
 With the code no longer the constraint, the limit was how fast and how well I could give feedback. The board made feedback easy, which was the whole point, but it also made it too easy. I'd sometimes fire off 20+ ideas in a 10-minute window, and things moved so fast that I stopped thinking them through. I had to course-correct a few times, and every time it came down to me asking for conflicting things or not thinking an idea through.
 
 ## From hobby project to reality
 
-This is the extreme end, and it was incredibly fun throwing something in one end of the pipe and seeing what came out the other. I wouldn't run a real product this way as it stands.
+This is the extreme end, and it was incredibly fun throwing something in one end of the pipe and seeing what came out the other. There is a lot here though that is just as usable on real systems, it's just missing some of the guardrails. 
 
-I know the shape of the codebase, the architecture, where things live and why, from the docs and the decision log. I don't know the detail, and I couldn't tell you what most of the code says. On a hobby project that's fine. On a production system I'd want a better answer, and these would help:
+What this has meant for my knowledge of what I've built, I know the shape of the codebase, the architecture, where things live and why, from the docs and the decision log. I don't know the detail, and I couldn't tell you what most of the code says. Some things I'd tweak to make the process a little safer
 
 <div class="cards" markdown="1">
 
 - **Gates where they're needed.** The board makes it easy to put a human checkpoint on any move that warrants one, like signing off a plan, reviewing code before it merges or approving a release.
-- **Treat the board as untrusted input.** With real users posting feedback, anything on the board or anything the research agent reads online could try to steer an agent. That's a prompt injection risk.
+- **Treat the board as untrusted input.** With real users posting feedback, anything on the board or anything the research agent reads online could try to steer an agent. 
 - **Tests for the agents.** If I change a prompt I want to know the agent still behaves.
 - **Someone accountable.** A named human owns every change that goes out.
 
@@ -215,8 +216,8 @@ Over those six weeks the role shifted from writing plans for agents, to writing 
 
 <div class="steps"><div><i>1</i>Writing plans for agents</div><div><i>2</i>Writing a PRD and letting them plan</div><div><i>3</i>Running the board</div></div>
 
-Two weak links remain. The first is the machine in my office: if it reboots, or a loop isn't restarted, everything stops, so it needs proper hosting. The second is the cron loops. Waking every agent every 10 minutes to check for changes is clunky. The next version should be event driven, with an Upswell update triggering the right agent the moment a card moves.
+Two things I really want to tweak next..... The first is the machine in my office, if it reboots, or a loop isn't restarted, everything stops. The second is the cron loops. Waking every agent every 10 minutes to check for changes is clunky. I want the next version to be event driven, with an Upswell update triggering the right agent the moment a card moves.
 
-Engineering experience is what kept it holding together. The new skills were on the product side: defining the north star early and holding to it rather than iterating away from it, thinking ideas through before firing them off, and giving feedback clear enough to act on.
+It's been a huge mindset shift but I do still believe engineering discipline was a large factor in making this work, without it things would have moved very fast at the start but completely stalled, burned tokens and created a mess as soon as things started to grow. Product Engineering thinking is more important than ever, what are the outcomes we're looking for?, defining the north star early and holding to it rather than iterating away from it, thinking ideas through before firing them off, and giving feedback clear enough to act on.
 
 *If you're curious about the game itself, here's the [Ink & Bone dev trailer](https://www.youtube.com/watch?v=oxN0Gj8KD1s). The agents made that too.*
