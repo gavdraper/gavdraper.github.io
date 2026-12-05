@@ -217,15 +217,19 @@ Within the hour I'd moved it to Planned and the loop had built it. The balance s
 
 It would make a nice headline that the factory tuned itself on its first morning. It's nearly true. The retro found the problem and the loop fixed it, but me tapping Planned sat in between, and that's exactly where I want to be.
 
-## A leaner loop
+## The loop goes headless
 
-By the afternoon the loop itself had been rebuilt, again. One long running session holding every ticket's agents in its head was getting heavy, so the loop is now a headless `claude -p` run started by a systemd timer every 20 minutes. Each run starts a lean coordinator. It reads a short brief of the board, decides what needs doing, and hands each ticket to its own driver agent. The driver owns that one ticket's whole pipeline: it starts the role agents one at a time, records their runs in Upswell, lands the change, posts the board comments, and reports back to the coordinator in at most three lines. Two drivers run at once at most, so the coordinator's context stays small however much work is going on.
+Until today the loop lived inside a Claude Code session: a cron job in a terminal I had to keep open. It couldn't be started, stopped or watched from outside that session, it kept running whatever prompt it started with, and nothing stopped two loops working the board at once. One long session holding every ticket's agents in its head was also getting heavy.
 
-<div class="steps"><div><i>1</i>Timer, every 20 minutes</div><div><i>2</i>Lean coordinator reads the board</div><div><i>3</i>One driver per ticket</div><div><i>4</i>Driver runs the role agents</div><div><i>5</i>Three lines back</div></div>
+Now it needs no interactive session at all. `tools/upswell_loop.sh` puts it on a systemd user timer that fires every 20 minutes, with `start`, `stop`, `status`, `logs` and `run-once`. Each cycle is a fresh headless `claude -p` run, reading its prompt new from the docs every time, so an edit reaches the very next cycle. A lock plus an "active loop" marker means a second loop is refused, and told who already has the board.
+
+<div class="steps"><div><i>1</i>Timer, every 20 minutes</div><div><i>2</i>Fresh coordinator reads the board</div><div><i>3</i>One driver per ticket</div><div><i>4</i>Driver runs the role agents</div><div><i>5</i>Verdict line back</div></div>
+
+The coordinator stays lean. It reads a short brief of the board, decides what needs doing, and hands each ticket to its own driver agent. The driver owns that one ticket's whole pipeline: it starts the role agents one at a time, records their runs in Upswell, lands the change, posts the board comments, and reports back in at most three lines. Two drivers run at once at most. Every cycle records itself on the Agents dashboard and ends with a one-line verdict ("NOTHING NEW", "WORKED #236", "TIMEOUT"), kept in a log `status` shows me. If a cycle is stopped or times out, any half-finished agent worktrees are saved as patches before they're cleaned up, so nothing an agent wrote is lost.
 
 It broke the same afternoon, which is how I knew the next bit was worth building. Headless `claude -p` quietly stops any background work ten minutes after the main session's last turn. The coordinator had handed a fruit machine ticket to a driver and finished talking, so ten minutes later the driver and its Coder were killed mid-build. The fix was one setting: the run now waits for its drivers, still bounded by the cycle's own 90 minute timeout. I only saw it because the ticket's Agents tab showed both runs cancelled, which brings me to the piece that was still in the oven when I started writing this.
 
-<figure class="phones"><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/ticket-agents-phone.png"><img class="phone" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/ticket-agents-phone.png" alt="A ticket's Agents tab on a phone: a Coder and Driver running now, below them a Coder and Driver marked cancelled because the loop cycle ended before they finished, then the Discovery run that posted 5 questions and 4 mockups"></a><figcaption>The real fruit machine ticket: the runs that were killed, and the retry running above them</figcaption></figure>
+<figure class="phones"><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/ticket-agents-phone.png"><img class="phone" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/ticket-agents-phone.png" alt="A ticket's Agents tab on a phone: a Coder and Driver running now, below them a Coder and Driver marked cancelled because the loop cycle ended before they finished, then the Discovery run that posted 5 questions and 4 mockups"></a><figcaption>The real fruit machine ticket: the runs that were killed, the retry running above them, and the model each one ran on</figcaption></figure>
 
 <figure><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/ticket-agents-desktop.png"><img class="shadow" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/ticket-agents-desktop.png" alt="The same ticket's Agents tab on a desktop: agent time, tokens, runs and QA rounds, the pipeline rail with the Coder on its second run, then the runs newest first" style="max-width:820px;width:100%"></a><figcaption>The same tab on a desktop, with the ticket's totals and its pipeline rail on top</figcaption></figure>
 
@@ -240,6 +244,17 @@ Agents can now skip a stage they judge irrelevant, as long as they record why. C
 <figure><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/agents-desktop.png"><img class="shadow" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/agents-desktop.png" alt="The Agents page on a desktop: tickets in flight and landed with their pipeline rails on the left; today's agent time, tokens, runs, failure rate, an hourly time and tokens chart and a per-role table on the right" style="max-width:820px;width:100%"></a><figcaption>The whole page on a desktop. The dash in the QA row's token column is a real bug, more on that below.</figcaption></figure>
 
 The page also tells me when it's my turn. If an agent has asked me something and I haven't answered, or a review is waiting, the ticket gets a "Waiting on you" banner with one button that goes straight to the question or the review. Those tickets also get their own section at the top of the page. A ticket only counts as stuck when an agent actually says so, in a comment starting "Stuck:". Routine notices like "Done on main" or "Merged" never wait on me. Nothing was waiting when I took these screenshots, which is the state I want it in.
+
+## Picking the right model
+
+The last change of the day: each agent's model is no longer fixed in its definition. That's now only a default, and the level above picks the model for each task. The coordinator and every ticket driver run on Opus, and they're kept deliberately low-context (briefs and verdict lines, never full reports) so their judgement goes into choosing well. The rule is the cheapest model that will do the job well:
+
+- **Haiku** for mechanical work, like a copy-only change or a trivial lookup.
+- **Sonnet** for routine work: small fixes, UI wiring, tests, QA.
+- **Opus** for features, design, Discovery, tricky systems like saves or the economy, and any review. The Reviewer is always Opus at minimum.
+- **Fable** is rare. It only runs after an Opus run of the same role on that ticket has failed or got stuck, or for something architecture-level hard with the reason written down. It's used at most once per ticket and labelled so I can see why.
+
+Each run on a ticket's Agents tab shows the model it ran on, so if the drivers start reaching for the big model too often, I'll see it.
 
 ## Where it fell down
 
