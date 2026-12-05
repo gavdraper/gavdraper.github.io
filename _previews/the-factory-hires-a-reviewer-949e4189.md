@@ -28,7 +28,7 @@ So the single loop got split into roles, each one an expert at its own job, and 
 
 <div class="cards" markdown="1">
 
-- **Discovery.** For anything vague, an idea or a design call. Researches the code, posts options and mockups, and asks me one plain question.
+- **Discovery.** For anything vague, an idea or a design call. Researches the code, then asks me everything it needs to know in one comment: numbered questions, each with the context to decide, its options, a recommendation and mockups where they help. I can answer the lot in one reply.
 - **Coder.** Builds the change in its own worktree and runs only the tests that change touches.
 - **QA.** An independent check against what I asked for. It can send work back to the Coder, at most twice.
 - **Chaos QA.** Only for risky changes. Tries to break them: old saves, playing with only a controller, doing things in an odd order.
@@ -60,7 +60,7 @@ Each role posts to the board under its own API key, so the comments on a ticket 
 <rect x="60" y="164" width="130" height="38" rx="19" fill="#e5f4ec" stroke="#2e9e6b"/><rect x="60" y="254" width="130" height="38" rx="19" fill="#efe9fa" stroke="#7c5cc4"/>
 </g>
 <g text-anchor="middle">
-<text class="t" x="88" y="70">Discovery</text><text class="s" x="88" y="89">options, mockups,</text><text class="s" x="88" y="104">one question</text>
+<text class="t" x="88" y="70">Discovery</text><text class="s" x="88" y="89">questions, options,</text><text class="s" x="88" y="104">mockups</text>
 <text class="t" x="274" y="70">Coder</text><text class="s" x="274" y="89">own worktree,</text><text class="s" x="274" y="104">scoped tests</text>
 <text class="t" x="460" y="70">QA</text><text class="s" x="460" y="89">independent check,</text><text class="s" x="460" y="104">max 2 rounds back</text>
 <text class="t" x="646" y="70">Chaos QA</text><text class="s" x="646" y="89">tries to break</text><text class="s" x="646" y="104">risky changes</text>
@@ -96,7 +96,7 @@ Each role posts to the board under its own API key, so the comments on a ticket 
 <rect x="165" y="460" width="145" height="44" rx="8"/><rect x="165" y="524" width="145" height="44" rx="8" fill="#efe9fa" stroke="#7c5cc4"/><rect x="165" y="588" width="145" height="44" rx="8"/>
 </g>
 <g text-anchor="middle">
-<text class="t" x="145" y="33">Discovery</text><text class="s" x="145" y="52">options, mockups, one question</text>
+<text class="t" x="145" y="33">Discovery</text><text class="s" x="145" y="52">questions, options, mockups</text>
 <text class="t" x="145" y="107">Coder</text><text class="s" x="145" y="126">own worktree, scoped tests</text>
 <text class="t" x="145" y="181">QA</text><text class="s" x="145" y="200">independent check</text>
 <text class="t" x="145" y="255">Chaos QA</text><text class="s" x="145" y="274">tries to break risky changes</text>
