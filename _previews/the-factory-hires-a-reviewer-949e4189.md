@@ -2,7 +2,7 @@
 title: "The Factory Hires a Reviewer"
 date: 2026-12-05 00:00:00
 subtitle: ''
-description: "A follow-up to The Accidental Software Factory: the loop splits into expert roles, risky changes wait for my review, and a daily retro starts finding the factory's own bottlenecks"
+description: "A follow-up to The Accidental Software Factory: the loop splits into expert roles, risky changes wait for my review, a daily retro finds the factory's own bottlenecks, and I can finally watch the agents work"
 featured_image: '/images/hero-images/the-factory-hires-a-reviewer.png'
 ---
 
@@ -10,7 +10,7 @@ featured_image: '/images/hero-images/the-factory-hires-a-reviewer.png'
 
 Last week I wrote about [The Accidental Software Factory]({% post_url 2026-11-29-The-Accidental-Software-Factory %}), the agent loop that grew, one removed annoyance at a time, into a team of agents building a game off a feedback board. Towards the end I listed a few things I'd tweak to make it safer, and two of them were gates where they're needed, and a named human accountable for every change.
 
-One Saturday morning later, risky changes wait for me to approve them, and quite a lot more besides. I didn't plan to do it in a morning, it snowballed the same way everything else in the factory has. This post is the follow-up: what changed, why, and what the factory found out about itself the first time it was asked to look.
+One Saturday later, risky changes wait for me to approve them, and quite a lot more besides. I didn't plan to do it in a day, it snowballed the same way everything else in the factory has. This post is the follow-up: what changed, why, and what the factory found out about itself the first time it was asked to look.
 
 Same caveat as last time, it's a hobby project with no real users, so I can move fast with a high risk appetite. That's slightly less true than it was a week ago, which is sort of the point of this post.
 
@@ -33,14 +33,14 @@ So the single loop got split into roles, each one an expert at its own job, and 
 - **QA.** An independent check against what I asked for. It can send work back to the Coder, at most twice.
 - **Chaos QA.** Only for risky changes. Tries to break them: old saves, playing with only a controller, doing things in an odd order. What it breaks goes back to the Coder too, and QA re-checks the fixes.
 - **Reviewer.** Didn't write the code. Reads the final diff cold, scores the risk and decides where the change goes next. It doesn't send work back itself; for risky changes that call is mine.
-- **Release and Retro.** The nightly release, plus a new daily retro on the factory itself (more on that below).
+- **Release and Retro.** The 16:00 daily release, which now uploads a build to Steam for me to set live, plus a new daily retro on the factory itself (more on that below).
 
 </div>
 
 Each role posts to the board under its own API key, so the comments on a ticket now come from "Reviewer" or "QA" rather than one loop account. It sounds minor, but reading a thread back on my phone it's obvious straight away who's talking, and if something's off I know which agent to go and tune.
 
 <figure>
-<svg class="dg dg-d" viewBox="0 -22 940 384" role="img" aria-label="Per ticket: Discovery, Coder, QA, Chaos QA for risky changes (QA and Chaos QA can both send work back to the Coder), then the Reviewer. Low or medium risk goes to main and ships in the 16:00 release. High risk goes to its own review branch and a push to the ticket owner, who approves it (merged, ships that night) or requests changes (back to the Coder on the same branch).">
+<svg class="dg dg-d" viewBox="0 -22 940 384" role="img" aria-label="Per ticket: Discovery, Coder, QA, Chaos QA for risky changes (QA and Chaos QA can both send work back to the Coder), then the Reviewer. Low or medium risk goes to main and ships in the 16:00 release. High risk goes to its own review branch and a push to the ticket owner, who approves it (merged, ships in the next release) or requests changes (back to the Coder on the same branch).">
 <defs><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8f98"/></marker></defs>
 <g fill="none" stroke="#b5b9c0" stroke-width="2">
 <path d="M166 79H190" marker-end="url(#ahd)"/><path d="M352 79H376" marker-end="url(#ahd)"/><path d="M538 79H562" marker-end="url(#ahd)"/><path d="M724 79H748" marker-end="url(#ahd)"/>
@@ -68,18 +68,18 @@ Each role posts to the board under its own API key, so the comments on a ticket 
 <text class="t" x="832" y="70">Reviewer</text><text class="s" x="832" y="89">reads the diff cold,</text><text class="s" x="832" y="104">scores risk 0-100</text>
 <text class="t" x="125" y="188" style="font-size:14px">Low / medium</text><text class="t" x="125" y="278" style="font-size:14px">High</text>
 <text class="t" x="325" y="180">main</text><text class="s" x="325" y="197">straight in</text>
-<text class="t" x="555" y="180">16:00 release</text><text class="s" x="555" y="197">nightly build</text>
+<text class="t" x="555" y="180">16:00 release</text><text class="s" x="555" y="197">build to Steam</text>
 <text class="t" x="785" y="188">Shipped</text>
 <text class="t" x="325" y="270">review/&lt;item&gt;</text><text class="s" x="325" y="287">own branch, waits</text>
 <text class="t" x="555" y="270">Push to the owner</text><text class="s" x="555" y="287">risk card + hotspots</text>
 <text class="t" x="785" y="270">Approve</text><text class="s" x="785" y="287">the loop merges it</text>
 </g>
-<text class="n" x="795" y="234">ships that night</text>
+<text class="n" x="795" y="234">next release</text>
 <text class="n" x="440" y="352" text-anchor="middle">Request changes: back to In progress, the Coder carries on with the same branch</text>
 <g class="tok"><circle r="8" fill="#2e9e6b" stroke="#fff" stroke-width="2.5" opacity="0"><animateMotion dur="9s" repeatCount="indefinite" path="M88 79H832V138H24V183H785"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.92;1" dur="9s" repeatCount="indefinite"/></circle>
 <circle r="8" fill="#7c5cc4" stroke="#fff" stroke-width="2.5" opacity="0"><animateMotion dur="11s" begin="4s" repeatCount="indefinite" path="M88 79H832V138H24V273H785V183" keyPoints="0;.877;.877;1" keyTimes="0;.6;.85;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.94;1" dur="11s" begin="4s" repeatCount="indefinite"/></circle></g>
 </svg>
-<svg class="dg dg-m" viewBox="0 0 320 704" role="img" aria-label="Per ticket: Discovery, Coder, QA, Chaos QA for risky changes (QA and Chaos QA can both send work back to the Coder), then the Reviewer. Low or medium risk goes to main and ships in the 16:00 release. High risk goes to its own review branch and a push to the ticket owner, who approves it (ships that night) or requests changes (back to the Coder on the same branch).">
+<svg class="dg dg-m" viewBox="0 0 320 704" role="img" aria-label="Per ticket: Discovery, Coder, QA, Chaos QA for risky changes (QA and Chaos QA can both send work back to the Coder), then the Reviewer. Low or medium risk goes to main and ships in the 16:00 release. High risk goes to its own review branch and a push to the ticket owner, who approves it (ships in the next release) or requests changes (back to the Coder on the same branch).">
 <defs><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8f98"/></marker></defs>
 <g fill="none" stroke="#b5b9c0" stroke-width="2">
 <path d="M145 64V80M145 138V154M145 212V228M145 286V302" marker-end="url(#ahm)"/>
@@ -108,7 +108,7 @@ Each role posts to the board under its own API key, so the comments on a ticket 
 <text class="t" x="238" y="480" style="font-size:14px">review/&lt;item&gt;</text><text class="s" x="238" y="496">own branch, waits</text>
 <text class="t" x="238" y="551" style="font-size:14px">Push to the owner</text>
 <text class="t" x="238" y="615">Approve</text>
-<text class="n" x="160" y="662">Approve: merged, ships that night</text>
+<text class="n" x="160" y="662">Approve: merged, ships next release</text>
 <text class="n" x="160" y="684">Request changes: back to the Coder,</text><text class="n" x="160" y="700">same branch</text>
 </g>
 <g class="tok"><circle r="7" fill="#2e9e6b" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M145 37V384H82V610"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.92;1" dur="8s" repeatCount="indefinite"/></circle>
@@ -126,33 +126,33 @@ The Reviewer is the bit I'm most pleased with. It didn't write the code, it just
 
 Our first plan was review after release. Let everything ship as normal, flag the risky ones, and I'd look at them afterwards. That lasted a few minutes. Reviewing something players already have isn't really a review, it's just reading the incident report early. So high risk work now sits on its branch until I say so.
 
-If I approve, the loop merges it as one combined commit through the same guarded commit tool everything else goes through, and it ships that night. If I request changes, the ticket goes back to In progress and the loop carries on with the same branch, with my comment as its next instruction.
+If I approve, the ticket moves to Pending release and the next loop cycle merges the branch as one combined commit, through the same guarded commit tool everything else goes through. It ships in the next release. If I request changes, the ticket goes back to In progress and the loop carries on with the same branch, with my comment as its next instruction.
 
 The important part is that the Reviewer doesn't expect me to read the whole diff. I'd love to say I'd read every line of a 40 file change on a Saturday, but we both know I wouldn't. Instead it picks out two to four hotspots, the places where a mistake would actually hurt, and for each one says why I should look and what to check. Everything else gets labelled routine, and I can open it if I want to.
 
 ## A review page built for a thumb
 
-Upswell got a review tab, in the spirit of a GitHub pull request. As has become the norm, I didn't design it, I picked it. Discovery came back with three mockups and I went for the guided one: a risk card at the top, then one hotspot at a time.
+Upswell got a review tab, in the spirit of a GitHub pull request. As has become the norm, I didn't design it, I picked it. Discovery came back with three mockups (a classic GitHub files view, a checklist that wouldn't let me approve until I'd ticked every box, and a guided walk) and I went for the guided one: a risk card at the top, then one hotspot at a time.
 
-<figure class="swipe"><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-mockups.png"><img src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-mockups.png" alt="Three phone mockups of the review page: A, a guided walk through the hotspots; B, a classic GitHub style files-changed view; C, a checklist that locks Approve until each spot is ticked" style="max-width:820px;width:100%"></a><figcaption>The three options I picked from. B is what you'd expect from GitHub, C wouldn't let me approve until I'd ticked every box. I went for A.<span class="hint"> (Swipe to see all three.)</span></figcaption></figure>
+Nothing has come back high risk on the real board yet, so these screenshots use sample data rather than a real ticket. The screens are the real thing.
 
-Here's what it looks like built. These screenshots use sample data rather than a real ticket, but the layout is the real thing.
-
-<figure class="phones"><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-from-push.png"><img class="phone" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-from-push.png" alt="The review tab on a phone: why you're asked to review, a high risk score with its reasons, then the first of three hotspots, with Request changes and Approve in a bar at the bottom"></a><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-hotspot-dark.png"><img class="phone" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-hotspot-dark.png" alt="A hotspot in dark mode: why to look, what to check, which tests cover it, then just the lines of the diff that matter"></a><figcaption>Left: why I'm being asked, in plain words. Right: one hotspot, with why to look, what to check, what's already tested, and only the lines that matter.</figcaption></figure>
+<figure class="phones"><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-from-push.png"><img class="phone" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-from-push.png" alt="The review tab on a phone: who built it and on which branch, why you're asked to review, a high risk score of 72 with its reasons, then the first of three hotspots, with Request changes and Approve in a bar at the bottom"></a><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-hotspot-dark.png"><img class="phone" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-hotspot-dark.png" alt="A hotspot in dark mode: why to look, what to check, which tests cover it, then just the lines of the diff that matter and a Looked, next button"></a><figcaption>Left: why I'm being asked, in plain words. Right: one hotspot, with why to look, what to check, what's already tested, and only the lines that matter.</figcaption></figure>
 
 A few small things make it work one handed. Approve and Request changes sit in a bar at the bottom where my thumb already is. The hotspots are readable without zooming, and code scrolls inside its own block rather than dragging the whole page sideways. "Looked, next" steps through the hotspots, and the routine files sit behind a single "Show all files" button. Request changes opens a sheet with a quick-pick for each hotspot, so "rethink the migration" is a tap and a sentence.
 
-<figure class="phones"><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-request-changes.png"><img class="phone" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-request-changes.png" alt="The Request changes sheet: quick-pick chips for each hotspot and a box for what should change; it goes back to In progress and the agent reads it as a comment" style="max-width:300px"></a><figcaption>Send it back: the ticket returns to In progress and the agent reads this as my comment</figcaption></figure>
+<figure class="phones"><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-request-changes.png"><img class="phone" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-request-changes.png" alt="The Request changes sheet: quick-pick chips for each hotspot and a box for what should change; it goes back to In progress and the agent reads it as a comment"></a><figcaption>Send it back: the ticket returns to In progress and the agent reads this as my comment</figcaption></figure>
 
-It works on a desktop as well, with the board alongside, although I suspect I'll see this view far less often.
+It works on a desktop as well, although I suspect I'll see this view far less often. There the decision sits at the top instead, with a reminder that approving only moves it to Pending release.
 
-<figure><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-desktop.png"><img class="shadow" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-desktop.png" alt="The review page on a desktop: the board on the left, a hotspot with its diff on the right, and 37 other routine files behind Show all files" style="max-width:820px;width:100%"></a><figcaption>The same review at desktop size, sample data again</figcaption></figure>
+<figure><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-desktop.png"><img class="shadow" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/review-desktop.png" alt="The review page on a desktop: the ticket list on the left, Your call with Request changes and Approve, the risk card and its reasons, then Look here, 1 of 3" style="max-width:820px;width:100%"></a><figcaption>The same review at desktop size, sample data again</figcaption></figure>
 
 ## Something has to tell me
 
 A review queue is only useful if I know it's there, and I wasn't going to start refreshing a web page. Upswell is already a PWA, so it got web push notifications: a review waiting for me, any question that @mentions me, and status changes on my tickets. Tap one and it lands right on the review.
 
-<figure class="phones"><div class="buzz" aria-hidden="true"><div class="clock">9:41</div><div class="date">Saturday 5 December</div><div class="note"><b>Upswell</b><span>Ready for your review</span><small>High risk: 3 spots to look at</small></div></div><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/notification-settings.png"><img class="phone" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/notification-settings.png" alt="Upswell notification settings: push on for this device, a test button, and toggles for status changes, mentions and every new comment"></a><figcaption>Left: a mock of the push. Right: the real settings page, every kind on by default and each one switchable.</figcaption></figure>
+<figure class="phones"><div class="buzz" aria-hidden="true"><div class="clock">9:41</div><div class="date">Saturday 5 December</div><div class="note"><b>Upswell</b><span>Ready for your review</span><small>High risk: 3 spots to look at</small></div></div><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/notification-settings.png"><img class="phone" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/notification-settings.png" alt="Upswell notification settings: push on for this device, a test button, and toggles for status changes, mentions and every new comment"></a><figcaption>Left: a mock of the push. Right: the settings page, every kind on by default and each one switchable.</figcaption></figure>
+
+<figure><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/notification-settings-desktop.png"><img class="shadow" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/notification-settings-desktop.png" alt="The same notification settings on a desktop: push on for this device, and switches for status changes, mentions and every new comment" style="max-width:820px;width:100%"></a><figcaption>The same settings on a desktop</figcaption></figure>
 
 The interesting part was deciding who gets told. Notifications go to the ticket owner. Most tickets are raised by a person, so that's easy. Some are posted by the feedback tool on my Steam Deck, where I grab a screenshot mid-playtest and it lands on the board, so for those the owner is whoever moved it to Planned. Anything else goes to the board owner. Nobody gets pinged about something they did themselves.
 
@@ -184,7 +184,9 @@ The interesting part was deciding who gets told. Notifications go to the ticket 
 
 Email stays off, it's push only. I already get enough email, and the whole point is that a decision arrives with everything needed to make it. The first real one buzzed on my phone that morning, which was a surprisingly satisfying moment for something as dull as a service worker.
 
-One last detail. The public roadmap shows Review items as plain "In progress". Players only need to know something's being worked on, they don't need to see a robot's opinion of how dangerous it is.
+## Upswell picks a lane
+
+Upswell started life as a UserVoice style feedback board, and by this week that was getting in the way. So it stopped pretending. Voting is gone, the board is private, the links sending players to it came out of the game, and in the UI items are now tickets on a board called Factory. It's the front door to the factory now, not a suggestion box. Feedback still gets in: the snaps from my Steam Deck land there as before.
 
 ## The factory's first retro
 
@@ -192,9 +194,9 @@ Last time I mentioned a review agent that wrote a retro every 10 cycles, turning
 
 Every morning at 07:30 a Retro agent looks at the last 24 hours against a 7 day trend: throughput, where items waited, refused commits, test times, flaky tests, release verdicts, stalled agents, tokens, and how many questions ended up with me. It names the top three bottlenecks with evidence and proposes fixes.
 
-It changes nothing itself. Each proposal becomes its own idea on the board (three a day at most) with me tagged on it. Whether it gets built is my call: I move it to Planned and the normal loop builds it, like any other ticket.
+It changes nothing itself. Each proposal becomes its own ticket on the board (three a day at most) with me tagged on it. Whether it gets built is my call: I move it to Planned and the normal loop builds it, like any other ticket.
 
-<div class="steps loop"><div><i>1</i>Last 24 hours vs the 7 day trend</div><div><i>2</i>Top 3 bottlenecks, with evidence</div><div><i>3</i>Ideas on the board, tagging me</div><div><i>4</i>I move one to Planned</div><div><i>5</i>The loop builds it</div></div>
+<div class="steps loop"><div><i>1</i>Last 24 hours vs the 7 day trend</div><div><i>2</i>Top 3 bottlenecks, with evidence</div><div><i>3</i>Tickets on the board, tagging me</div><div><i>4</i>I move one to Planned</div><div><i>5</i>The loop builds it</div></div>
 <p class="loopback">Then round again at 07:30 the next morning</p>
 
 Its very first dry run was more useful than I expected, and a bit humbling. Here's what it put at the top:
@@ -211,23 +213,41 @@ Last post I made a lot of the nightly release. It turns out that for most of the
 
 <div class="quote">Recommendation: option 1. It protects the thing you see (a release most days) without touching balance or any test's pass mark.<br><br>Move this to Planned if you want it.</div>
 
-Within the hour I'd moved it to Planned and the loop had built it. The balance simulations now run as their own nightly job after the release, and never block or delay it. The release's test step should come back to somewhere around 45 to 60 minutes.
+Within the hour I'd moved it to Planned and the loop had built it. The balance simulations now run as their own job at 20:00, after the release, and never block or delay it. The release's test step should come back to somewhere around 45 to 60 minutes.
 
 It would make a nice headline that the factory tuned itself on its first morning. It's nearly true. The retro found the problem and the loop fixed it, but me tapping Planned sat in between, and that's exactly where I want to be.
 
-## Still in the oven
+## A leaner loop
 
-The next piece is being built as I write this: an Agents page in Upswell. A live view of the agents that are running with ticking timers, each ticket's stages as a pipeline, and time and tokens both overall and per ticket.
+By the afternoon the loop itself had been rebuilt, again. One long running session holding every ticket's agents in its head was getting heavy, so the loop is now a headless `claude -p` run started by a systemd timer every 20 minutes. Each run starts a lean coordinator. It reads a short brief of the board, decides what needs doing, and hands each ticket to its own driver agent. The driver owns that one ticket's whole pipeline: it starts the role agents one at a time, records their runs in Upswell, lands the change, posts the board comments, and reports back to the coordinator in at most three lines. Two drivers run at once at most, so the coordinator's context stays small however much work is going on.
 
-Alongside it, agents will be able to skip a stage they judge irrelevant, as long as they record why. Chaos QA has no business trying to break a change that only touches some wording. Every run's start, stop and token count gets sent to Upswell, which means the retro gets real data on where time goes rather than piecing it together from logs. The layout is being picked from mockups now.
+<div class="steps"><div><i>1</i>Timer, every 20 minutes</div><div><i>2</i>Lean coordinator reads the board</div><div><i>3</i>One driver per ticket</div><div><i>4</i>Driver runs the role agents</div><div><i>5</i>Three lines back</div></div>
 
-<figure class="swipe four"><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/agents-mockups.png"><img src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/agents-mockups.png" alt="Early phone mockups of the Agents page: A, mission control with live timers per role; B, each ticket as a row of stages; C, an activity feed of runs, skips and failures; and an Agents tab on a single ticket" style="max-width:900px;width:100%"></a><figcaption>Early mockups with sample data, not the finished thing. Three directions for the Agents page, plus the per-ticket tab.<span class="hint"> (Swipe to see them all.)</span></figcaption></figure>
+It broke the same afternoon, which is how I knew the next bit was worth building. Headless `claude -p` quietly stops any background work ten minutes after the main session's last turn. The coordinator had handed a fruit machine ticket to a driver and finished talking, so ten minutes later the driver and its Coder were killed mid-build. The fix was one setting: the run now waits for its drivers, still bounded by the cycle's own 90 minute timeout. I only saw it because the ticket's Agents tab showed both runs cancelled, which brings me to the piece that was still in the oven when I started writing this.
+
+<figure class="phones"><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/ticket-agents-phone.png"><img class="phone" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/ticket-agents-phone.png" alt="A ticket's Agents tab on a phone: a Coder and Driver running now, below them a Coder and Driver marked cancelled because the loop cycle ended before they finished, then the Discovery run that posted 5 questions and 4 mockups"></a><figcaption>The real fruit machine ticket: the runs that were killed, and the retry running above them</figcaption></figure>
+
+<figure><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/ticket-agents-desktop.png"><img class="shadow" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/ticket-agents-desktop.png" alt="The same ticket's Agents tab on a desktop: agent time, tokens, runs and QA rounds, the pipeline rail with the Coder on its second run, then the runs newest first" style="max-width:820px;width:100%"></a><figcaption>The same tab on a desktop, with the ticket's totals and its pipeline rail on top</figcaption></figure>
+
+## Watching the agents work
+
+Upswell now has an Agents page. It shows what's running right now with ticking timers, each against how long that role usually takes. Every ticket in flight gets a pipeline rail: Discovery, Coder, QA, Chaos QA, Review, Land. Each step shows how long it took, a ×2 when it had to go round again, and the reason when an agent skipped it. A ticket that goes quiet for 45 minutes is flagged as stalled and jumps to the top. When I decline a ticket, the steps it never reached are crossed off as "won't run" rather than sitting there looking pending forever.
+
+<figure class="phones"><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/agents-phone.png"><img class="phone" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/agents-phone.png" alt="The Agents page on a phone: 2 running; the fruit machine ticket with the Coder on its second run and a live timer, and a declined ticket with every step after Discovery crossed off as won't run"></a><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/agents-phone-numbers.png"><img class="phone" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/agents-phone-numbers.png" alt="The numbers on a phone: agent time, tokens per run, runs and skips, failure rate, loop overhead, an hourly chart of time and tokens, and a per-role table"></a><figcaption>Left: what's in flight, live from the real board. Right: the numbers further down the same page.</figcaption></figure>
+
+Agents can now skip a stage they judge irrelevant, as long as they record why. Chaos QA has no business trying to break a change that only touches some wording. The Coder and the Reviewer never get skipped. Every run's start, stop and token count goes to Upswell, so there's time and tokens per ticket, per run and per role (Discovery, Coder, QA, Chaos QA, Reviewer, and now Driver), today or over 7 or 30 days. The loop's own overhead, the coordinator cycles, release and retro, is counted separately so it doesn't blur what each ticket actually cost. The retro gets real data on where time goes rather than piecing it together from logs.
+
+<figure><a href="{{site.url}}/images/posts/the-factory-hires-a-reviewer/agents-desktop.png"><img class="shadow" src="{{site.url}}/images/posts/the-factory-hires-a-reviewer/agents-desktop.png" alt="The Agents page on a desktop: tickets in flight and landed with their pipeline rails on the left; today's agent time, tokens, runs, failure rate, an hourly time and tokens chart and a per-role table on the right" style="max-width:820px;width:100%"></a><figcaption>The whole page on a desktop. The dash in the QA row's token column is a real bug, more on that below.</figcaption></figure>
+
+The page also tells me when it's my turn. If an agent has asked me something and I haven't answered, or a review is waiting, the ticket gets a "Waiting on you" banner with one button that goes straight to the question or the review. Those tickets also get their own section at the top of the page. A ticket only counts as stuck when an agent actually says so, in a comment starting "Stuck:". Routine notices like "Done on main" or "Merged" never wait on me. Nothing was waiting when I took these screenshots, which is the state I want it in.
 
 ## Where it fell down
 
 Most of the honesty this week was the retro's rather than mine. The release I'd talked up wasn't going out most days, and nobody noticed until something was asked to look.
 
-The rest is time. All of this is hours old. The role pipeline hasn't seen a full week, and I've no idea yet how often the Reviewer will cry wolf. If everything comes back high risk, I've just rebuilt the "stop the loop and go and look" problem from the last post with nicer buttons. More stages also means more time and tokens per ticket, which is a big part of why the skips are coming.
+The Agents page caught two more on its first afternoon. One was the killed drivers above. The other was tokens: drivers were finishing QA and Reviewer runs without passing on their token counts, even though every agent's completion notice carried them, which is why QA's tokens show a dash. Now a run can't be recorded as finished without its numbers. The same page showed the loop counting each ticket's agents twice, once against the ticket and again against the cycle that started them. With that fixed, an idle cycle reads around 27k tokens instead of 83k. None of these would have been visible a day earlier.
+
+The rest is time. All of this is hours old. The role pipeline hasn't seen a full week, and nothing has been scored high risk yet, so I've no idea how often the Reviewer will cry wolf. If everything comes back high risk, I've just rebuilt the "stop the loop and go and look" problem from the last post with nicer buttons. More stages also means more time and tokens per ticket. That's what the skips are for, and now I can actually see whether they're working.
 
 ## Where it goes next
 
@@ -235,6 +255,6 @@ Last time I said my role had shifted from writing plans, to writing a PRD, to ru
 
 <div class="steps"><div><i>1</i>Writing plans for agents</div><div><i>2</i>Writing a PRD and letting them plan</div><div><i>3</i>Running the board</div><div><i>4</i>Making the calls that matter</div></div>
 
-I'm making fewer decisions, and better ones: which mockup, approve or send back, which bottleneck to fix first. Each one turns up with its context attached, and most of them take less time than reading this paragraph. The rest of the time the factory gets on with it, and now it tells me where it's struggling too.
+I'm making fewer decisions, and better ones: which mockup, approve or send back, which bottleneck to fix first, and which Steam build to set live. Each one turns up with its context attached, and most of them take less time than reading this paragraph. The rest of the time the factory gets on with it, and now it tells me where it's struggling too.
 
-*If you want to see what the factory is actually making, the builds go out at [ink.gavindraper.com](https://ink.gavindraper.com).*
+*If you want to see what the factory is actually making, Ink & Bone is coming to Steam. There's more at [ink.gavindraper.com](https://ink.gavindraper.com).*
