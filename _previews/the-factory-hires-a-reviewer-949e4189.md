@@ -40,7 +40,7 @@ So the single loop got split into roles, each one an expert at its own job, and 
 Each role posts to the board under its own API key, so the comments on a ticket now come from "Reviewer" or "QA" rather than one loop account. It sounds minor, but reading a thread back on my phone it's obvious straight away who's talking, and if something's off I know which agent to go and tune.
 
 <figure>
-<svg class="dg dg-d" viewBox="0 -22 940 384" role="img" aria-label="Per ticket: Discovery, Coder, QA, Chaos QA for risky changes (QA and Chaos QA can both send work back to the Coder), then the Reviewer. Low or medium risk goes to main and ships in the 16:00 release. High risk goes to its own review branch and a push to the ticket owner, who approves it (merged, ships in the next release) or requests changes (back to the Coder on the same branch).">
+<svg class="dg dg-d" viewBox="0 -22 940 384" role="img" aria-label="Per ticket: Discovery, Coder, QA, Chaos QA for risky changes (QA and Chaos QA can both send work back to the Coder), then the Reviewer. Low or medium risk goes to main and ships in the 16:00 release. High risk goes to its own review branch for human review: a push to the ticket owner, who approves it (merged, ships in the next release) or requests changes (back to the Coder on the same branch).">
 <defs><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8f98"/></marker><marker id="ahdb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c9772b"/></marker></defs>
 <g fill="none" stroke="#b5b9c0" stroke-width="2">
 <path d="M166 79H190" marker-end="url(#ahd)"/><path d="M352 79H376" marker-end="url(#ahd)"/><path d="M538 79H562" marker-end="url(#ahd)"/><path d="M724 79H748" marker-end="url(#ahd)"/>
@@ -50,7 +50,7 @@ Each role posts to the board under its own API key, so the comments on a ticket 
 <path d="M190 183H226M420 183H456M650 183H686" marker-end="url(#ahd)"/>
 <path d="M190 273H226M420 273H456M650 273H686" marker-end="url(#ahd)"/>
 <path d="M785 250V210" stroke="#2e9e6b" marker-end="url(#ahd)"/>
-<path d="M555 296V330H325V299" stroke="#c9772b" stroke-dasharray="5 4" marker-end="url(#ahdb)"/>
+<path d="M555 296V330H208V116" stroke="#c9772b" stroke-dasharray="5 4" marker-end="url(#ahdb)"/>
 </g>
 <text class="n" x="460" y="4" text-anchor="middle" style="fill:#c9772b">back to the Coder if QA or Chaos QA finds a problem</text>
 <text class="n" x="428" y="131" text-anchor="middle">the Reviewer's risk score picks the route</text>
@@ -71,7 +71,7 @@ Each role posts to the board under its own API key, so the comments on a ticket 
 <text class="t" x="555" y="180">16:00 release</text><text class="s" x="555" y="197">build to Steam</text>
 <text class="t" x="785" y="188">Shipped</text>
 <text class="t" x="325" y="270">review/&lt;item&gt;</text><text class="s" x="325" y="287">own branch, waits</text>
-<text class="t" x="555" y="270">Push to the owner</text><text class="s" x="555" y="287">risk card + hotspots</text>
+<text class="t" x="555" y="270">Human review</text><text class="s" x="555" y="287">push, risk card, hotspots</text>
 <text class="t" x="785" y="270">Approve</text><text class="s" x="785" y="287">the loop merges it</text>
 </g>
 <text class="n" x="795" y="234">next release</text>
@@ -79,7 +79,7 @@ Each role posts to the board under its own API key, so the comments on a ticket 
 <g class="tok"><circle r="8" fill="#2e9e6b" stroke="#fff" stroke-width="2.5" opacity="0"><animateMotion dur="9s" repeatCount="indefinite" path="M88 79H832V138H24V183H785"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.92;1" dur="9s" repeatCount="indefinite"/></circle>
 <circle r="8" fill="#7c5cc4" stroke="#fff" stroke-width="2.5" opacity="0"><animateMotion dur="11s" begin="4s" repeatCount="indefinite" path="M88 79H832V138H24V273H785V183" keyPoints="0;.877;.877;1" keyTimes="0;.6;.85;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.94;1" dur="11s" begin="4s" repeatCount="indefinite"/></circle></g>
 </svg>
-<svg class="dg dg-m" viewBox="0 0 340 704" role="img" aria-label="Per ticket: Discovery, Coder, QA, Chaos QA for risky changes (QA and Chaos QA can both send work back to the Coder), then the Reviewer. Low or medium risk goes to main and ships in the 16:00 release. High risk goes to its own review branch and a push to the ticket owner, who approves it (ships in the next release) or requests changes (back to the Coder on the same branch).">
+<svg class="dg dg-m" viewBox="0 0 340 704" role="img" aria-label="Per ticket: Discovery, Coder, QA, Chaos QA for risky changes (QA and Chaos QA can both send work back to the Coder), then the Reviewer. Low or medium risk goes to main and ships in the 16:00 release. High risk goes to its own review branch for human review: a push to the ticket owner, who approves it (ships in the next release) or requests changes (back to the Coder on the same branch).">
 <defs><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8f98"/></marker><marker id="ahmb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c9772b"/></marker></defs>
 <g fill="none" stroke="#b5b9c0" stroke-width="2">
 <path d="M145 64V80M145 138V154M145 212V228M145 286V302" marker-end="url(#ahm)"/>
@@ -89,7 +89,7 @@ Each role posts to the board under its own API key, so the comments on a ticket 
 <path d="M82 440V456M82 504V520M82 568V584M238 440V456M238 504V520" marker-end="url(#ahm)"/>
 <path d="M238 568V584" marker-end="url(#ahm)"/>
 <path d="M165 610H159" stroke="#2e9e6b" marker-end="url(#ahm)"/>
-<path d="M310 546H324V482H311" stroke="#c9772b" stroke-dasharray="4 3" marker-end="url(#ahmb)"/>
+<path d="M310 546H324V96H261" stroke="#c9772b" stroke-dasharray="4 3" marker-end="url(#ahmb)"/>
 </g>
 <g stroke="#d6d9de" stroke-width="1.5" fill="#f4f5f7">
 <rect x="30" y="10" width="230" height="54" rx="8"/><rect x="30" y="84" width="230" height="54" rx="8"/><rect x="30" y="158" width="230" height="54" rx="8"/><rect x="30" y="232" width="230" height="54" rx="8" stroke-dasharray="5 4" stroke="#b5b9c0"/><rect x="30" y="306" width="230" height="54" rx="8" fill="#efe9fa" stroke="#7c5cc4"/>
@@ -106,7 +106,7 @@ Each role posts to the board under its own API key, so the comments on a ticket 
 <text class="t" x="82" y="427" style="font-size:14px">Low / medium</text><text class="t" x="238" y="427" style="font-size:14px">High</text>
 <text class="t" x="82" y="487">main</text><text class="t" x="82" y="551">16:00 release</text><text class="t" x="82" y="615">Shipped</text>
 <text class="t" x="238" y="480" style="font-size:14px">review/&lt;item&gt;</text><text class="s" x="238" y="496">own branch, waits</text>
-<text class="t" x="238" y="551" style="font-size:14px">Push to the owner</text>
+<text class="t" x="238" y="551" style="font-size:14px">Human review</text>
 <text class="t" x="238" y="615">Approve</text>
 <text class="n" x="160" y="662">Approve: merged, ships next release</text>
 <text class="n" x="160" y="684" style="fill:#c9772b">Request changes: back to the Coder,</text><text class="n" x="160" y="700" style="fill:#c9772b">same branch</text>
