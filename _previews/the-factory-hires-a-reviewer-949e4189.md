@@ -30,44 +30,49 @@ So the single loop got split into roles, each one an expert at its own job, and 
 
 <div class="cards" markdown="1">
 
-- **Discovery Agent.** For anything vague, an idea or a design call. Researches the code, then asks me everything it needs to know in one comment: numbered questions, each with the context to decide, its options, a recommendation and mockups where they help. I can answer the lot in one reply. Then it writes the spec (more on that below).
-- **Build Agent.** Builds the change in its own worktree and runs only the tests that change touches.
-- **QA/Code Review Agent.** An independent check against what I asked for, and a code review like a senior engineer picking up a PR: bugs, edge cases, duplication, anything slow on a hot path. It can send work back to the Build Agent, at most twice.
+- **Discovery Agent.** For anything vague, an idea or a design call. Researches the code, then asks me everything it needs to know in one comment: numbered questions, each with the context to decide, its options, a recommendation and mockups where they help. I can answer the lot in one reply. It then turns my answers into a short spec: what the player will see, numbered checks for "done", and what we're not doing.
+- **Build Agent.** Won't start until the spec is signed off. Builds to its checks in its own worktree and runs only the tests that change touches.
+- **QA/Code Review Agent.** An independent pass or fail against every check in the spec, with evidence, and a code review like a senior engineer picking up a PR: bugs, edge cases, duplication, anything slow on a hot path. It can send work back to the Build Agent, at most twice.
 - **Chaos QA Agent.** Only for risky changes. Tries to break them: old saves, playing with only a controller, doing things in an odd order. What it breaks goes back to the Build Agent too, and QA re-checks the fixes.
-- **Risk Review Agent.** Didn't write the code. Reads the final diff cold, scores the risk and decides where the change goes next. It doesn't send work back itself; for risky changes that call is mine.
+- **Risk Review Agent.** Didn't write the code. Reads the final diff cold, flags anything outside the spec, scores the risk and decides where the change goes next. It doesn't send work back itself; for risky changes that call is mine.
 - **Release and Retro Agents.** The 16:00 daily release, which now uploads a build to Steam for me to set live and marks the tickets in it Shipped, plus a new retro on the factory itself (more on that below).
 
 </div>
 
 Each role posts to the board under its own API key, so the comments on a ticket now come from "Risk Review Agent" or "QA/Code Review Agent" rather than one loop account. They started out as plain "Reviewer" and "QA", and on Sunday I renamed them so the names say what they actually do. It sounds minor, but reading a thread back on my phone it's obvious straight away who's talking, and if something's off I know which agent to go and tune.
 
+The spec is what holds the pipeline together. Before it, every agent worked from its own reading of a comment thread. Now there's one short document per ticket, agreed with me before a line of code is written, and every agent after Discovery is held to it. The Build Agent builds to its checks, QA marks each one pass or fail, and the Risk Review Agent calls out anything that wandered outside it. It's also the one place I step in before the build rather than after it, and for anything that matters it's the most useful minute I spend on a ticket. It arrived on Sunday, so it gets its own section further down.
+
 <figure>
-<svg class="dg dg-d" viewBox="0 -22 940 384" role="img" aria-label="Per ticket: Discovery, Build Agent, QA, Chaos QA for risky changes (QA and Chaos QA can both send work back to the Build Agent), then the Reviewer. Low or medium risk goes to main and ships in the 16:00 release. High risk goes to its own review branch for human review: a push to the ticket owner, who approves it (merged, ships in the next release) or requests changes (back to the Build Agent on the same branch).">
+<svg class="dg dg-d" viewBox="0 -22 946 384" role="img" aria-label="Per ticket: Discovery asks its questions and writes a spec, which the ticket owner signs off (or Discovery decides it doesn't need sign-off; a rejected spec goes back to Discovery for a new version). Then the Build Agent, QA, Chaos QA for risky changes (QA and Chaos QA can both send work back to the Build Agent), and the Risk Review Agent. Low or medium risk goes to main and ships in the 16:00 release. High risk goes to its own review branch for human review: a push to the ticket owner, who approves it (merged, ships in the next release) or requests changes (back to the Build Agent on the same branch).">
 <defs><marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8f98"/></marker><marker id="ahdb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c9772b"/></marker></defs>
 <g fill="none" stroke="#b5b9c0" stroke-width="2">
-<path d="M166 79H190" marker-end="url(#ahd)"/><path d="M352 79H376" marker-end="url(#ahd)"/><path d="M538 79H562" marker-end="url(#ahd)"/><path d="M724 79H748" marker-end="url(#ahd)"/>
-<path d="M460 44V16" stroke="#c9772b" stroke-dasharray="5 4"/>
-<path d="M646 44V16H274V41" stroke="#c9772b" stroke-dasharray="5 4" marker-end="url(#ahdb)"/>
-<path d="M832 114V138H24V273M24 183H56M24 273H56"/>
+<path d="M146 79H164" marker-end="url(#ahd)"/><path d="M304 79H322" marker-end="url(#ahd)"/><path d="M462 79H480" marker-end="url(#ahd)"/><path d="M620 79H638" marker-end="url(#ahd)"/><path d="M778 79H796" marker-end="url(#ahd)"/>
+<path d="M236 44V16H78V41" stroke="#c9772b" stroke-dasharray="5 4" marker-end="url(#ahdb)"/>
+<path d="M552 44V16" stroke="#c9772b" stroke-dasharray="5 4"/>
+<path d="M710 44V16H394V41" stroke="#c9772b" stroke-dasharray="5 4" marker-end="url(#ahdb)"/>
+<path d="M868 114V138H24V273M24 183H56M24 273H56"/>
 <path d="M190 183H226M420 183H456M650 183H686" marker-end="url(#ahd)"/>
 <path d="M190 273H226M420 273H456M650 273H686" marker-end="url(#ahd)"/>
 <path d="M785 250V210" stroke="#2e9e6b" marker-end="url(#ahd)"/>
-<path d="M555 296V330H208V116" stroke="#c9772b" stroke-dasharray="5 4" marker-end="url(#ahdb)"/>
+<path d="M555 296V330H441V116" stroke="#c9772b" stroke-dasharray="5 4" marker-end="url(#ahdb)"/>
 </g>
-<text class="n" x="460" y="4" text-anchor="middle" style="fill:#c9772b">back to the Build Agent if QA or Chaos QA finds a problem</text>
-<text class="n" x="428" y="131" text-anchor="middle">the risk score picks the route</text>
+<text class="n" x="157" y="4" text-anchor="middle" style="fill:#c9772b">rejected: a new version</text>
+<text class="n" x="552" y="4" text-anchor="middle" style="fill:#c9772b">back to the Build Agent if QA or Chaos QA finds a problem</text>
+<text class="n" x="640" y="131" text-anchor="middle">the risk score picks the route</text>
 <g stroke="#d6d9de" stroke-width="1.5" fill="#f4f5f7">
-<rect x="10" y="44" width="156" height="70" rx="8"/><rect x="196" y="44" width="156" height="70" rx="8"/><rect x="382" y="44" width="156" height="70" rx="8"/><rect x="568" y="44" width="156" height="70" rx="8" stroke-dasharray="5 4" stroke="#b5b9c0"/><rect x="754" y="44" width="156" height="70" rx="8" fill="#efe9fa" stroke="#7c5cc4"/>
+<rect x="10" y="44" width="136" height="70" rx="8"/><rect x="168" y="44" width="136" height="70" rx="8" fill="#efe9fa" stroke="#7c5cc4"/><rect x="326" y="44" width="136" height="70" rx="8"/><rect x="484" y="44" width="136" height="70" rx="8"/><rect x="642" y="44" width="136" height="70" rx="8" stroke-dasharray="5 4" stroke="#b5b9c0"/><rect x="800" y="44" width="136" height="70" rx="8"/>
 <rect x="230" y="160" width="190" height="46" rx="8"/><rect x="460" y="160" width="190" height="46" rx="8"/><rect x="690" y="160" width="190" height="46" rx="8" fill="#e5f4ec" stroke="#2e9e6b"/>
 <rect x="230" y="250" width="190" height="46" rx="8"/><rect x="460" y="250" width="190" height="46" rx="8" fill="#efe9fa" stroke="#7c5cc4"/><rect x="690" y="250" width="190" height="46" rx="8"/>
 <rect x="60" y="164" width="130" height="38" rx="19" fill="#e5f4ec" stroke="#2e9e6b"/><rect x="60" y="254" width="130" height="38" rx="19" fill="#efe9fa" stroke="#7c5cc4"/>
 </g>
 <g text-anchor="middle">
-<text class="t" x="88" y="70">Discovery</text><text class="s" x="88" y="89">questions, options,</text><text class="s" x="88" y="104">mockups</text>
-<text class="t" x="274" y="70">Build</text><text class="s" x="274" y="89">own worktree,</text><text class="s" x="274" y="104">scoped tests</text>
-<text class="t" x="460" y="70">QA</text><text class="s" x="460" y="89">independent check,</text><text class="s" x="460" y="104">max 2 rounds back</text>
-<text class="t" x="646" y="70">Chaos QA</text><text class="s" x="646" y="89">tries to break</text><text class="s" x="646" y="104">risky changes</text>
-<text class="t" x="832" y="70">Risk Review</text><text class="s" x="832" y="89">reads the diff cold,</text><text class="s" x="832" y="104">scores risk 0-100</text>
+<text class="t" x="78" y="70">Discovery</text><text class="s" x="78" y="89">questions, options,</text><text class="s" x="78" y="104">mockups</text>
+<text class="t" x="236" y="70">Spec</text><text class="s" x="236" y="89">I sign it off,</text><text class="s" x="236" y="104">or it isn't needed</text>
+<text class="t" x="394" y="70">Build</text><text class="s" x="394" y="89">own worktree,</text><text class="s" x="394" y="104">builds to the checks</text>
+<text class="t" x="552" y="70">QA</text><text class="s" x="552" y="89">every check, a code</text><text class="s" x="552" y="104">review, max 2 back</text>
+<text class="t" x="710" y="70">Chaos QA</text><text class="s" x="710" y="89">tries to break</text><text class="s" x="710" y="104">risky changes</text>
+<text class="t" x="868" y="70">Risk Review</text><text class="s" x="868" y="89">reads the diff cold,</text><text class="s" x="868" y="104">scores risk 0-100</text>
 <text class="t" x="125" y="188" style="font-size:14px">Low / medium</text><text class="t" x="125" y="278" style="font-size:14px">High</text>
 <text class="t" x="325" y="180">main</text><text class="s" x="325" y="197">straight in</text>
 <text class="t" x="555" y="180">16:00 release</text><text class="s" x="555" y="197">build to Steam</text>
@@ -77,46 +82,49 @@ Each role posts to the board under its own API key, so the comments on a ticket 
 <text class="t" x="785" y="270">Approve</text><text class="s" x="785" y="287">the loop merges it</text>
 </g>
 <text class="n" x="795" y="234">next release</text>
-<text class="n" x="440" y="352" text-anchor="middle" style="fill:#c9772b">Request changes: back to In progress, the Build Agent carries on with the same branch</text>
-<g class="tok"><circle r="8" fill="#2e9e6b" stroke="#fff" stroke-width="2.5" opacity="0"><animateMotion dur="9s" repeatCount="indefinite" path="M88 79H832V138H24V183H785"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.92;1" dur="9s" repeatCount="indefinite"/></circle>
-<circle r="8" fill="#7c5cc4" stroke="#fff" stroke-width="2.5" opacity="0"><animateMotion dur="11s" begin="4s" repeatCount="indefinite" path="M88 79H832V138H24V273H785V183" keyPoints="0;.877;.877;1" keyTimes="0;.6;.85;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.94;1" dur="11s" begin="4s" repeatCount="indefinite"/></circle></g>
+<text class="n" x="458" y="352" text-anchor="middle" style="fill:#c9772b">Request changes: back to In progress, the Build Agent carries on with the same branch</text>
+<g class="tok"><circle r="8" fill="#2e9e6b" stroke="#fff" stroke-width="2.5" opacity="0"><animateMotion dur="9s" repeatCount="indefinite" path="M78 79H868V138H24V183H785"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.92;1" dur="9s" repeatCount="indefinite"/></circle>
+<circle r="8" fill="#7c5cc4" stroke="#fff" stroke-width="2.5" opacity="0"><animateMotion dur="13s" begin="4s" repeatCount="indefinite" path="M78 79H868V138H24V273H785V183" keyPoints="0;.059;.059;.881;.881;1" keyTimes="0;.06;.2;.62;.85;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.94;1" dur="13s" begin="4s" repeatCount="indefinite"/></circle></g>
 </svg>
-<svg class="dg dg-m" viewBox="0 0 340 704" role="img" aria-label="Per ticket: Discovery, Build Agent, QA, Chaos QA for risky changes (QA and Chaos QA can both send work back to the Build Agent), then the Reviewer. Low or medium risk goes to main and ships in the 16:00 release. High risk goes to its own review branch for human review: a push to the ticket owner, who approves it (ships in the next release) or requests changes (back to the Build Agent on the same branch).">
+<svg class="dg dg-m" viewBox="0 0 340 806" role="img" aria-label="Per ticket: Discovery asks its questions and writes a spec, which the ticket owner signs off (or Discovery decides it doesn't need sign-off; a rejected spec goes back to Discovery for a new version). Then the Build Agent, QA, Chaos QA for risky changes (QA and Chaos QA can both send work back to the Build Agent), and the Risk Review Agent. Low or medium risk goes to main and ships in the 16:00 release. High risk goes to its own review branch for human review: a push to the ticket owner, who approves it (merged, ships in the next release) or requests changes (back to the Build Agent on the same branch).">
 <defs><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8f98"/></marker><marker id="ahmb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c9772b"/></marker></defs>
 <g fill="none" stroke="#b5b9c0" stroke-width="2">
-<path d="M145 64V80M145 138V154M145 212V228M145 286V302" marker-end="url(#ahm)"/>
-<path d="M260 185H292" stroke="#c9772b" stroke-dasharray="4 3"/>
-<path d="M260 259H292V111H263" stroke="#c9772b" stroke-dasharray="4 3" marker-end="url(#ahmb)"/>
-<path d="M145 360V384M82 384H238M82 384V400M238 384V400"/>
-<path d="M82 440V456M82 504V520M82 568V584M238 440V456M238 504V520" marker-end="url(#ahm)"/>
-<path d="M238 568V584" marker-end="url(#ahm)"/>
-<path d="M165 610H159" stroke="#2e9e6b" marker-end="url(#ahm)"/>
-<path d="M310 546H324V96H261" stroke="#c9772b" stroke-dasharray="4 3" marker-end="url(#ahmb)"/>
+<path d="M145 64V80M145 138V154M145 212V228M145 286V302M145 360V376" marker-end="url(#ahm)"/>
+<path d="M30 111H14V37H27" stroke="#c9772b" stroke-dasharray="4 3" marker-end="url(#ahmb)"/>
+<path d="M260 259H292" stroke="#c9772b" stroke-dasharray="4 3"/>
+<path d="M260 333H292V185H263" stroke="#c9772b" stroke-dasharray="4 3" marker-end="url(#ahmb)"/>
+<path d="M145 434V458M82 458H238M82 458V474M238 458V474"/>
+<path d="M82 514V530M82 578V594M82 642V658M238 514V530M238 578V594" marker-end="url(#ahm)"/>
+<path d="M238 642V658" marker-end="url(#ahm)"/>
+<path d="M165 684H159" stroke="#2e9e6b" marker-end="url(#ahm)"/>
+<path d="M310 620H324V170H261" stroke="#c9772b" stroke-dasharray="4 3" marker-end="url(#ahmb)"/>
 </g>
 <g stroke="#d6d9de" stroke-width="1.5" fill="#f4f5f7">
-<rect x="30" y="10" width="230" height="54" rx="8"/><rect x="30" y="84" width="230" height="54" rx="8"/><rect x="30" y="158" width="230" height="54" rx="8"/><rect x="30" y="232" width="230" height="54" rx="8" stroke-dasharray="5 4" stroke="#b5b9c0"/><rect x="30" y="306" width="230" height="54" rx="8" fill="#efe9fa" stroke="#7c5cc4"/>
-<rect x="10" y="404" width="145" height="36" rx="18" fill="#e5f4ec" stroke="#2e9e6b"/><rect x="165" y="404" width="145" height="36" rx="18" fill="#efe9fa" stroke="#7c5cc4"/>
-<rect x="10" y="460" width="145" height="44" rx="8"/><rect x="10" y="524" width="145" height="44" rx="8"/><rect x="10" y="588" width="145" height="44" rx="8" fill="#e5f4ec" stroke="#2e9e6b"/>
-<rect x="165" y="460" width="145" height="44" rx="8"/><rect x="165" y="524" width="145" height="44" rx="8" fill="#efe9fa" stroke="#7c5cc4"/><rect x="165" y="588" width="145" height="44" rx="8"/>
+<rect x="30" y="10" width="230" height="54" rx="8"/><rect x="30" y="84" width="230" height="54" rx="8" fill="#efe9fa" stroke="#7c5cc4"/><rect x="30" y="158" width="230" height="54" rx="8"/><rect x="30" y="232" width="230" height="54" rx="8"/><rect x="30" y="306" width="230" height="54" rx="8" stroke-dasharray="5 4" stroke="#b5b9c0"/><rect x="30" y="380" width="230" height="54" rx="8"/>
+<rect x="10" y="478" width="145" height="36" rx="18" fill="#e5f4ec" stroke="#2e9e6b"/><rect x="165" y="478" width="145" height="36" rx="18" fill="#efe9fa" stroke="#7c5cc4"/>
+<rect x="10" y="534" width="145" height="44" rx="8"/><rect x="10" y="598" width="145" height="44" rx="8"/><rect x="10" y="662" width="145" height="44" rx="8" fill="#e5f4ec" stroke="#2e9e6b"/>
+<rect x="165" y="534" width="145" height="44" rx="8"/><rect x="165" y="598" width="145" height="44" rx="8" fill="#efe9fa" stroke="#7c5cc4"/><rect x="165" y="662" width="145" height="44" rx="8"/>
 </g>
 <g text-anchor="middle">
 <text class="t" x="145" y="33">Discovery</text><text class="s" x="145" y="52">questions, options, mockups</text>
-<text class="t" x="145" y="107">Build</text><text class="s" x="145" y="126">own worktree, scoped tests</text>
-<text class="t" x="145" y="181">QA</text><text class="s" x="145" y="200">independent check</text>
-<text class="t" x="145" y="255">Chaos QA</text><text class="s" x="145" y="274">tries to break risky changes</text>
-<text class="t" x="145" y="329">Risk Review</text><text class="s" x="145" y="348">reads the diff cold, scores risk</text>
-<text class="t" x="82" y="427" style="font-size:14px">Low / medium</text><text class="t" x="238" y="427" style="font-size:14px">High</text>
-<text class="t" x="82" y="487">main</text><text class="t" x="82" y="551">16:00 release</text><text class="t" x="82" y="615">Shipped</text>
-<text class="t" x="238" y="480" style="font-size:14px">review/&lt;item&gt;</text><text class="s" x="238" y="496">own branch, waits</text>
-<text class="t" x="238" y="551" style="font-size:14px">Human review</text>
-<text class="t" x="238" y="615">Approve</text>
-<text class="n" x="160" y="662">Approve: merged, ships next release</text>
-<text class="n" x="160" y="684" style="fill:#c9772b">Request changes: back to the Build Agent,</text><text class="n" x="160" y="700" style="fill:#c9772b">same branch</text>
+<text class="t" x="145" y="107">Spec</text><text class="s" x="145" y="126">I sign it off, or it isn't needed</text>
+<text class="t" x="145" y="181">Build</text><text class="s" x="145" y="200">own worktree, builds to the checks</text>
+<text class="t" x="145" y="255">QA</text><text class="s" x="145" y="274">every check, plus a code review</text>
+<text class="t" x="145" y="329">Chaos QA</text><text class="s" x="145" y="348">tries to break risky changes</text>
+<text class="t" x="145" y="403">Risk Review</text><text class="s" x="145" y="422">reads the diff cold, scores risk</text>
+<text class="t" x="82" y="501" style="font-size:14px">Low / medium</text><text class="t" x="238" y="501" style="font-size:14px">High</text>
+<text class="t" x="82" y="561">main</text><text class="t" x="82" y="625">16:00 release</text><text class="t" x="82" y="689">Shipped</text>
+<text class="t" x="238" y="554" style="font-size:14px">review/&lt;item&gt;</text><text class="s" x="238" y="570">own branch, waits</text>
+<text class="t" x="238" y="625" style="font-size:14px">Human review</text>
+<text class="t" x="238" y="689">Approve</text>
+<text class="n" x="160" y="736">Approve: merged, ships next release</text>
+<text class="n" x="160" y="758" style="fill:#c9772b">Request changes: back to the Build Agent,</text><text class="n" x="160" y="774" style="fill:#c9772b">same branch</text>
+<text class="n" x="160" y="798" style="fill:#c9772b">Spec rejected: Discovery writes a new version</text>
 </g>
-<g class="tok"><circle r="7" fill="#2e9e6b" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M145 37V384H82V610"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.92;1" dur="8s" repeatCount="indefinite"/></circle>
-<circle r="7" fill="#7c5cc4" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="10s" begin="4s" repeatCount="indefinite" path="M145 37V384H238V610H82" keyPoints="0;.751;.751;1" keyTimes="0;.55;.82;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.94;1" dur="10s" begin="4s" repeatCount="indefinite"/></circle></g>
+<g class="tok"><circle r="7" fill="#2e9e6b" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="8s" repeatCount="indefinite" path="M145 37V458H82V684"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.92;1" dur="8s" repeatCount="indefinite"/></circle>
+<circle r="7" fill="#7c5cc4" stroke="#fff" stroke-width="2" opacity="0"><animateMotion dur="12s" begin="4s" repeatCount="indefinite" path="M145 37V458H238V684H82" keyPoints="0;.077;.077;.771;.771;1" keyTimes="0;.06;.2;.6;.82;1" calcMode="linear"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.04;.94;1" dur="12s" begin="4s" repeatCount="indefinite"/></circle></g>
 </svg>
-<figcaption>One ticket, start to finish. Green is the usual road; purple is the one that stops and waits for me.</figcaption>
+<figcaption>One ticket, start to finish. Green is the usual road. Purple is where it stops and waits for me: signing off the spec, and reviewing anything high risk.</figcaption>
 </figure>
 
 ## Not everything needs me
