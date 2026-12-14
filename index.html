@@ -5,7 +5,22 @@ description: Random posts about random things
 featured_image: /images/hero-images/laptop-notebook.jpg
 ---
 
-<section class="listing listing--home">
+<section class="hero hero--single">
+
+	<div class="hero__image" style="background-image: url({{ page.featured_image | relative_url }})">
+		<div class="hero__overlay"></div>
+	</div>
+
+	<div class="wrap">
+
+		<h1>{{ site.data.settings.basic_settings.site_title }}</h1>
+		<p>Random posts about random things.</p>
+
+	</div>
+
+</section>
+
+<section class="listing">
 
 	<div class="wrap">
 
