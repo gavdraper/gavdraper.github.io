@@ -101,8 +101,6 @@ My role in this loop has completely shifted from writing detailed low level prom
 
 At times the factory was building 3 separate games from scratch in parallel.
 
-<figure><a href="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-agents.png"><img src="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-agents.png" alt="The Agents page: two tickets waiting on me, four in flight with Discovery, Coder, QA, Chaos QA, Reviewer and Land steps, and the day's time, tokens and runs per role" style="max-width:820px;width:100%;border-radius:8px"></a><figcaption>A busy evening on the Agents page: what is waiting on me, what each agent is doing, and what it all cost. Sample data again.</figcaption></figure>
-
 <figure><a href="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-ticket.png"><img src="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-ticket.png" alt="One ticket's run history: QA sent the first attempt back with two fixes, and the Coder is on its second attempt" style="max-width:820px;width:100%;border-radius:8px"></a><figcaption>One ticket up close: QA sent the first attempt back, and the Coder is on round two.</figcaption></figure>
 
 At the current count there are 23 games wired up to the party system, all with narration in different voices and 3D models customised for each game, and adding a new one takes a couple of hours.
