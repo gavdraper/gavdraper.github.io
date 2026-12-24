@@ -25,6 +25,7 @@ It was a massive success last Christmas. On the models around at that time it to
 I wanted to run an experiment and see how much has changed in a year on the current generation of models.
 
 My son wanted something in the same style, the TV runs the game and everyone plays on phones and tablets, but built around drawing. We sat down together over a couple of days and had a much better looking game up and running in about 10% of the time the first one took.
+
 <div class="stats"><div><b>~4 weeks</b><span>last year's Werewolf, hands on</span></div><div><b>~2 days</b><span>this year's drawing game, with my son</span></div><div><b>~10%</b><span>of the time, and it looked better</span></div></div>
 
 ## Teaching it to make games
