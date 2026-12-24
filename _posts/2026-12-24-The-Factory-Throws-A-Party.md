@@ -12,7 +12,7 @@ This is a follow-up to [The Accidental Software Factory]({{site.url}}/2026/11/29
 
 ## Never trust a child not to peep
 
-Anyone who knows me knows I love tabletop games, and given a large enough group I will always break out the party games. My family loves social deduction games, and as the kids got old enough to play we hit a gap. Any game where everyone closes their eyes while people with secret identities act in private was never going to work. Never trust a child not to peep.
+I'm a big fan of tabletop games, and given a large enough group I will always break out the party games. My family loves social deduction games, and as the kids got old enough to play we hit a gap. Any game where everyone closes their eyes while people with secret identities act in private was never going to work. Never trust a child not to peep.
 
 Last year I fixed that by building a digital spin on one of our favourites, Werewolf. The game plays out on the TV, and players join from their phones, where they get their identity in private and take their night actions without anyone needing to close their eyes.
 
