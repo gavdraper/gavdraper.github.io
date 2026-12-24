@@ -75,7 +75,7 @@ A few of the games that came out the other end:
 
 ## Things I'd never done before
 
-The part I didn't see coming is how much it let me wander into areas I've never touched. Things that were always someone else's job were suddenly mine to try.
+The part I didn't see coming is how much it let me wander into areas I've never touched. Things that I never knew enough to attempt were suddenly doable.
 
 <div class="cards" markdown="1">
 
