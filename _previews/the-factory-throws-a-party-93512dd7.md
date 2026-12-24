@@ -126,6 +126,8 @@ A year ago the question was whether the model could write the game. Now the code
 
 The bit I enjoyed the most was picking up areas I have no experience in, or even an idea where to start. I can't direct a trailer, voice a narrator, model a character in 3D or set up a payment gateway from memory, but I can describe what I want clearly enough for the factory to do it, and that turns out to be most of the job.
 
+Is all of this AI slop? I'm honestly still not sure. But if it's delivering value and some fun, does it matter?
+
 And the best test pack of all is still the same as last year: a living room full of family on Christmas Day, nobody closing their eyes.
 
 ## Give it a go
