@@ -16,7 +16,7 @@ Anyone who knows me knows I love tabletop games, and given a large enough group 
 
 Last year I fixed that by building a digital spin on one of our favourites, Werewolf. The game plays out on the TV, and players join from their phones, where they get their identity in private and take their night actions without anyone needing to close their eyes.
 
-It was a massive success last Christmas. On the models of the time it also took me about 4 weeks, and I was very hands on, prompting at a very detailed level.
+It was a massive success last Christmas. On the models around at that time it took 4 weeks of me giving low level prompt instructions and being very involved fixing issues and structuring the code.
 
 <!-- TODO: photo of the TV + phones setup, or a screenshot of the Werewolf game -->
 
