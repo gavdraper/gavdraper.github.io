@@ -58,6 +58,8 @@ I hooked up the factory from my previous post and started raising tickets for ev
 
 Some of the best tickets came from playing. Whilst playing games with my family I'd be frantically raising tickets between turns for anything that didn't feel right or that I wanted to add, and we'd see them come online while we were still playing.
 
+<figure><a href="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-board.png"><img src="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-board.png" alt="The Party Night board in Upswell: tickets in progress on the left, each with its agent pipeline, and the Agents page on the right with a change waiting for my review and questions waiting for an answer" style="max-width:960px;width:100%;border-radius:8px"></a><figcaption>The Party Night board in Upswell, in progress on the left and the agents on the right. The tickets are sample data based on what went through the factory this fortnight; the screens are the real thing.</figcaption></figure>
+
 A few of the games that came out the other end:
 
 <div class="cards" markdown="1">
@@ -98,6 +100,10 @@ My role in this loop has completely shifted from writing detailed low level prom
 <div class="steps"><div><i>1</i>Prompting every detail of one game</div><div><i>2</i>Writing skills that build a game</div><div><i>3</i>Raising tickets for the factory</div></div>
 
 At times the factory was building 3 separate games from scratch in parallel.
+
+<figure><a href="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-agents.png"><img src="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-agents.png" alt="The Agents page: two tickets waiting on me, four in flight with Discovery, Coder, QA, Chaos QA, Reviewer and Land steps, and the day's time, tokens and runs per role" style="max-width:820px;width:100%;border-radius:8px"></a><figcaption>A busy evening on the Agents page: what is waiting on me, what each agent is doing, and what it all cost. Sample data again.</figcaption></figure>
+
+<figure><a href="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-ticket.png"><img src="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-ticket.png" alt="One ticket's run history: QA sent the first attempt back with two fixes, and the Coder is on its second attempt" style="max-width:820px;width:100%;border-radius:8px"></a><figcaption>One ticket up close: QA sent the first attempt back, and the Coder is on round two.</figcaption></figure>
 
 At the current count there are 23 games wired up to the party system, all with narration in different voices and 3D models customised for each game, and adding a new one takes a couple of hours.
 
