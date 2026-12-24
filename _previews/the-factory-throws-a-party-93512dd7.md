@@ -93,7 +93,7 @@ None of these are things I'd have taken on for a hobby project a year ago. Each 
 
 ## My job changed
 
-My role in this loop has completely shifted from writing application code to writing the systems the factory needs to do it without me.
+My role in this loop has completely shifted from writing detailed low level prompts and application code to writing the systems the factory needs to do it without me.
 
 <div class="steps"><div><i>1</i>Prompting every detail of one game</div><div><i>2</i>Writing skills that build a game</div><div><i>3</i>Raising tickets for the factory</div></div>
 
@@ -109,7 +109,7 @@ The limiting factor now is my machine. It's often flat out running test packs, 3
 
 None of this speed is any use if every new game quietly breaks the last one. When it was just one game last year, I spent a lot of time after each release playtesting it myself, opening multiple browsers and running a game end to end. That absolutely did not scale to the pace of change coming out of the factory, with 23 games plugged into one party system and several of them changing at once.
 
-The automated tests are what make it work. They need to give me enough confidence that if they pass, the build can ship. If a green run still means I have to go and check things by hand, the factory is back to waiting on me.
+The automated tests are what let me carry on moving at pace. They need to give me enough confidence that if they pass, the build can ship. If a green run still means I have to go and check things by hand, the factory is back to waiting on me.
 
 <div class="cards" markdown="1">
 
