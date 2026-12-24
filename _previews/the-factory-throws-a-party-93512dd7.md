@@ -117,8 +117,6 @@ The bit I enjoyed the most was picking up areas I have no experience in, or even
 
 Is all of this AI slop? I'm honestly still not sure. But if it's delivering value and some fun, does it matter?
 
-And the best test pack of all is still the same as last year: a living room full of family on Christmas Day, nobody closing their eyes.
-
 ## Give it a go
 
 We've been enjoying it in our house, and it'll be coming out again over Christmas. If you fancy trying it with your own family or friends, open [partynight.uk](https://partynight.uk) on the TV and everyone joins on their phone.
