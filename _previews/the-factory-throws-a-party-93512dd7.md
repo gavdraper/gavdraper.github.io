@@ -124,7 +124,7 @@ The automated tests are what let me carry on moving at pace. They need to give m
 
 A year ago the question was whether the model could write the game. Now the code is the easy part, and the interesting work is everything around it: deciding what makes these games feel like a set, writing that down once as skills, and building a party they can all plug into.
 
-The thing that surprised me most is what it opened up. I can't direct a trailer, voice a narrator, model a character in 3D or set up a payment gateway from memory, but I can describe what I want clearly enough for the factory to do it, and that turns out to be most of the job.
+The bit I enjoyed the most was picking up areas I have no experience in, or even an idea where to start. I can't direct a trailer, voice a narrator, model a character in 3D or set up a payment gateway from memory, but I can describe what I want clearly enough for the factory to do it, and that turns out to be most of the job.
 
 And the best test pack of all is still the same as last year: a living room full of family on Christmas Day, nobody closing their eyes.
 
