@@ -58,7 +58,7 @@ I hooked up the factory from my previous post and started raising tickets for ev
 
 Some of the best tickets came from playing. Whilst playing games with my family I'd be frantically raising tickets between turns for anything that didn't feel right or that I wanted to add, and we'd see them come online while we were still playing.
 
-<figure><a href="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-board.png"><img src="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-board.png" alt="The Party Night board in Upswell: tickets in progress on the left, each with its agent pipeline, and the Agents page on the right with a change waiting for my review and questions waiting for an answer" style="max-width:960px;width:100%;border-radius:8px"></a><figcaption>The Party Night board in Upswell, in progress on the left and the agents on the right. The tickets are sample data based on what went through the factory this fortnight; the screens are the real thing.</figcaption></figure>
+<figure><a href="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-board.png"><img src="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-board.png" alt="The Party Night board in Upswell: tickets in progress on the left, each with its agent pipeline, and the Agents page on the right with a change waiting for my review and questions waiting for an answer" style="max-width:960px;width:100%;border-radius:8px"></a><figcaption>The Party Night board in Upswell, in progress on the left and the agents on the right.</figcaption></figure>
 
 A few of the games that came out the other end:
 
