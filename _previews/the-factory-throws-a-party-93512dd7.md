@@ -62,7 +62,7 @@ Some of the best tickets came from playing. Whilst playing games with my family 
 
 ## Things I'd never done before
 
-The part I didn't see coming is how much it let me wander into areas I've never touched. Things that I never knew enough to attempt were suddenly doable.
+I was able to take on a load of tasks that I don't know how to do or have no experience in, and the models did a surprisingly good job. I'm sure a professional in those areas would do better, but they're at a level that does what I need.
 
 <div class="cards" markdown="1">
 
