@@ -31,7 +31,7 @@ My son wanted something in the same style, the TV runs the game and everyone pla
 
 I wanted to see how much further I could push it, so I spent a few nights writing skills and Claude files describing how to build each of the systems these games share, from narration and artwork to leaderboards.
 
-After a couple of evenings I had around 10 small skills and one larger top level one. That one takes a description of a game and builds it start to end in sub agents, with all the guidance on art style and UX living in the smaller skills it calls on.
+After a couple of evenings I had around 10 small skills and one larger top level one. The top level one takes a description of a game and builds it start to end in sub agents, with all the guidance on art style and UX living in the smaller skills it calls on.
 
 <div class="log"><code>/new-party-game</code><span>a description in, a finished TV and phones game out</span><code>/learn-to-play-intro</code><span>a narrated first game that explains each step as it happens</span><code>/check-party-game</code><span>audits a game against everything the others have</span><code>/register-party-game</code><span>puts it live: repo, DNS, deploy, catalog and card art</span></div>
 
