@@ -18,8 +18,6 @@ Last year I fixed that by building a digital spin on one of our favourites, Were
 
 It was a massive success last Christmas. On the models around at that time it took 4 weeks of me giving low level prompt instructions and being very involved fixing issues and structuring the code.
 
-<!-- TODO: photo of the TV + phones setup, or a screenshot of the Werewolf game -->
-
 ## One year later
 
 I wanted to run an experiment and see how much has changed in a year on the current generation of models.
@@ -36,8 +34,6 @@ After a couple of evenings I had around 10 small skills and one larger top level
 
 <div class="log"><code>/new-party-game</code><span>a description in, a finished TV and phones game out</span><code>/learn-to-play-intro</code><span>a narrated first game that explains each step as it happens</span><code>/check-party-game</code><span>audits a game against everything the others have</span><code>/register-party-game</code><span>puts it live with its repo, DNS, deploy, catalog and card art</span></div>
 
-<!-- TODO: check this list against the skills you want to show; /create-game in your notes is /new-party-game in ~/.claude/skills -->
-
 The first run built an end to end game from a prompt that took me 60 seconds to write, in about 2 hours.
 
 <div class="stats"><div><b>60 sec</b><span>to write the prompt</span></div><div><b>~2 hours</b><span>to a playable game</span></div><div><b>0</b><span>lines of code from me</span></div></div>
@@ -49,8 +45,6 @@ At this point I had 3 games on 3 different URLs, and players had to leave one an
 That was a fair bit more complex. After a couple of hours back and forth with Fable we had a plan, I left it running overnight, and came back the next day to a working party system. That became [Party Night](https://partynight.uk/?ref=blog).
 
 <div class="steps"><div><i>1</i>Join once from your phone</div><div><i>2</i>Vote on the next game</div><div><i>3</i>Play, scores carry over</div></div>
-
-<!-- TODO: screenshot of the Party Night lobby / game vote on the TV -->
 
 ## This is where things escalated....
 
@@ -75,8 +69,7 @@ I was able to take on a load of tasks that I don't know how to do or have no exp
 
 None of these are things I'd have taken on for a hobby project a year ago. Each would have been a weekend of tutorials before I made anything I liked. Now the first attempt is minutes away, and I get to spend my time on whether it's any good.
 
-<!-- TODO: swap the placeholder div for <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Party Night trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe> -->
-<figure><div class="video"><div class="soon">Trailer coming soon</div></div><figcaption>The Party Night trailer. I described the scenes, the factory made it.</figcaption></figure>
+<figure><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/1pA7rAGRQHE" title="Party Night trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><figcaption>The Party Night trailer. I described the scenes, the factory made it.</figcaption></figure>
 
 ## My job changed
 
@@ -108,8 +101,6 @@ The automated tests are what let me carry on moving at pace. They need to give m
 </div>
 
 ## Closing thoughts
-
-<!-- DRAFT: closing thoughts, rewrite in your own words -->
 
 A year ago the question was whether the model could write the game. Now the code is the easy part, and the interesting work is everything around it, deciding what makes these games feel like a set, writing that down once as skills, and building a party they can all plug into.
 
