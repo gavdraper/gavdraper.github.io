@@ -56,6 +56,8 @@ That was a fair bit more complex. After a couple of hours back and forth with Fa
 
 I hooked up the factory from my previous post and started raising tickets for everything I wanted. New game types, scoring systems, a shop for kitting your player out with accessories, characters to choose from, and finally video trailers for what I'd built.
 
+Some of the best tickets came from playing. Whilst playing games with my family I'd be frantically raising tickets between turns for anything that didn't feel right or that I wanted to add, and we'd see them come online while we were still playing.
+
 A few of the games that came out the other end:
 
 <div class="cards" markdown="1">
