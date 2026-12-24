@@ -3,7 +3,7 @@ title: "The Factory Throws a Party"
 date: 2026-12-24 00:00:00
 subtitle: ''
 description: "A follow-up to The Accidental Software Factory: from a Werewolf game that took four weeks to hand-hold, to a factory that turns a 60 second prompt into a party game, and 23 of them on Party Night"
-featured_image: '/images/hero-images/the-factory-throws-a-party.png'
+featured_image: '/images/hero-images/the-factory-throws-a-party.jpg'
 ---
 
 <style>.single-post ul{list-style-position:outside;padding-left:1.4em}.single-post li{margin-top:.7em}.single-post li::marker{color:#999}.single-post .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 8px}.single-post .stats div{background:#f4f5f7;border-radius:8px;padding:16px 18px}.single-post .stats b{display:block;font-size:30px;line-height:1.1;color:#2d2f36}.single-post .stats span{display:block;font-size:15px;margin-top:4px}.single-post h3{margin-top:1.6em}.single-post figure{margin:28px 0}.single-post figure img{display:block;margin:0 auto}.single-post figcaption{font-size:15px;line-height:1.5;color:#8a8f98;text-align:center;margin-top:10px}.single-post .excerpt table{width:100%;border-collapse:collapse;font-size:16px}.single-post .excerpt th{text-align:left;font-weight:600;color:#fff;padding:10px}.single-post .excerpt td{border-bottom:1px solid #e3e5e8;padding:10px;vertical-align:top}.single-post .excerpt td:last-child{white-space:nowrap;color:#2d2f36}.single-post .stats.four{grid-template-columns:repeat(4,minmax(0,1fr))}.single-post .cards ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.single-post .cards li{background:#f4f5f7;border-radius:8px;padding:16px 18px;margin:0;font-size:17px;line-height:1.55}.single-post .cards li strong{display:block;color:#2d2f36;margin-bottom:4px}.single-post .steps{display:flex;gap:30px;margin:24px 0}.single-post .steps div{flex:1;background:#f4f5f7;border-radius:8px;padding:14px 16px;font-size:16px;line-height:1.4;color:#2d2f36;position:relative;display:flex;align-items:center;gap:12px}.single-post .steps i{flex:none;width:26px;height:26px;border-radius:50%;background:#2d2f36;color:#fff;font-style:normal;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}.single-post .steps div:not(:last-child)::after{content:"\2192";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:#8a8f98;font-size:16px}.single-post .log{background:#272822;border-radius:4px;padding:20px 24px;margin:24px 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 28px;align-items:baseline}.single-post .log code{font-family:Menlo,Consolas,monospace;font-size:14px;color:#f8f8f2;background:none;padding:0;white-space:nowrap}.single-post .log span{font-size:15px;line-height:1.45;color:#a9ab9f}@media(max-width:900px){.single-post .stats.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.single-post .steps{flex-direction:column;gap:24px}.single-post .steps div:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-22px;transform:translateX(-50%)}.single-post h3{font-size:19px;line-height:1.3}.single-post .log{grid-template-columns:minmax(0,1fr);gap:0;padding:16px 18px}.single-post .log code{white-space:normal;overflow-wrap:anywhere;margin-top:10px}.single-post .log code:first-child{margin-top:0}.single-post .excerpt thead{display:none}.single-post .excerpt tr{display:block;padding:10px 0;border-bottom:1px solid #e3e5e8}.single-post .excerpt td{display:block;border:0;padding:2px 10px}.single-post .excerpt td:last-child{font-weight:600}.single-post .stats.four{grid-template-columns:repeat(2,minmax(0,1fr))}.single-post .cards ul{grid-template-columns:1fr}.single-post .excerpt td:last-child{white-space:normal}.single-post .excerpt table{font-size:14px}.single-post .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.single-post .stats b{font-size:24px}}.single-post .video{position:relative;padding-top:56.25%;border-radius:8px;overflow:hidden;background:#000}.single-post .video .soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#a9ab9f;font-size:18px;background:#272822}.single-post .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style>
@@ -95,11 +95,26 @@ My role in this loop has completely shifted from writing application code to wri
 
 <div class="steps"><div><i>1</i>Prompting every detail of one game</div><div><i>2</i>Writing skills that build a game</div><div><i>3</i>Raising tickets for the factory</div></div>
 
+At times the factory was building 3 separate games from scratch in parallel.
+
 At the current count there are 23 games wired up to the party system, all with narration in different voices and 3D models customised for each game, and adding a new one takes a couple of hours.
 
 <div class="stats four"><div><b>23</b><span>games on Party Night</span></div><div><b>~10</b><span>skills behind each one</span></div><div><b>~2 hours</b><span>to add a new game</span></div><div><b>1</b><span>very busy machine</span></div></div>
 
 The limiting factor now is my machine. It's often flat out running test packs, 3D renders and audio narration all at once.
+
+## Tests are what let it go fast
+
+None of this speed is any use if every new game quietly breaks the last one. When it was just one game last year, I spent a lot of time after each release playtesting it myself, opening multiple browsers and running a game end to end. That absolutely did not scale to the pace of change coming out of the factory, with 23 games plugged into one party system and several of them changing at once.
+
+The automated tests are what make it work. They need to give me enough confidence that if they pass, the build can ship. If a green run still means I have to go and check things by hand, the factory is back to waiting on me.
+
+<div class="cards" markdown="1">
+
+- **Green means shippable.** If the tests pass, it goes out. No "let me just check it first".
+- **Bugs become tests.** When something does slip through, the fix comes with a test, so it can't come back.
+
+</div>
 
 ## Closing thoughts
 
@@ -111,4 +126,8 @@ The thing that surprised me most is what it opened up. I can't direct a trailer,
 
 And the best test pack of all is still the same as last year: a living room full of family on Christmas Day, nobody closing their eyes.
 
-*If you want to try any of it, everything here lives at [partynight.uk](https://partynight.uk). Merry Christmas!*
+## Give it a go
+
+We've been enjoying it in our house, and it'll be coming out again over Christmas. If you fancy trying it with your own family or friends, open [partynight.uk](https://partynight.uk) on the TV and everyone joins on their phone.
+
+Merry Christmas!
