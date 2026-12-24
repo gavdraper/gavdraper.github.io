@@ -34,7 +34,7 @@ I wanted to see how much further I could push it, so I spent a few nights writin
 
 After a couple of evenings I had around 10 small skills and one larger top level one. The top level one takes a description of a game and builds it start to end in sub agents, with all the guidance on art style and UX living in the smaller skills it calls on.
 
-<div class="log"><code>/new-party-game</code><span>a description in, a finished TV and phones game out</span><code>/learn-to-play-intro</code><span>a narrated first game that explains each step as it happens</span><code>/check-party-game</code><span>audits a game against everything the others have</span><code>/register-party-game</code><span>puts it live: repo, DNS, deploy, catalog and card art</span></div>
+<div class="log"><code>/new-party-game</code><span>a description in, a finished TV and phones game out</span><code>/learn-to-play-intro</code><span>a narrated first game that explains each step as it happens</span><code>/check-party-game</code><span>audits a game against everything the others have</span><code>/register-party-game</code><span>puts it live with its repo, DNS, deploy, catalog and card art</span></div>
 
 <!-- TODO: check this list against the skills you want to show; /create-game in your notes is /new-party-game in ~/.claude/skills -->
 
@@ -86,7 +86,7 @@ My role in this loop has completely shifted from writing detailed low level prom
 
 At times the factory was building 3 separate games from scratch in parallel.
 
-<figure><a href="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-ticket.png"><img src="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-ticket.png" alt="One ticket's run history: QA sent the first attempt back with two fixes, and the Coder is on its second attempt" style="max-width:820px;width:100%;border-radius:8px"></a><figcaption>One ticket up close: QA sent the first attempt back, and the Coder is on round two.</figcaption></figure>
+<figure><a href="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-ticket.png"><img src="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-ticket.png" alt="One ticket's run history: QA sent the first attempt back with two fixes, and the Coder is on its second attempt" style="max-width:820px;width:100%;border-radius:8px"></a><figcaption>One ticket up close. QA sent the first attempt back and the Coder is on round two.</figcaption></figure>
 
 At the current count there are 23 games wired up to the party system, all with narration in different voices and 3D models customised for each game, and adding a new one takes a couple of hours.
 
@@ -111,7 +111,7 @@ The automated tests are what let me carry on moving at pace. They need to give m
 
 <!-- DRAFT: closing thoughts, rewrite in your own words -->
 
-A year ago the question was whether the model could write the game. Now the code is the easy part, and the interesting work is everything around it: deciding what makes these games feel like a set, writing that down once as skills, and building a party they can all plug into.
+A year ago the question was whether the model could write the game. Now the code is the easy part, and the interesting work is everything around it, deciding what makes these games feel like a set, writing that down once as skills, and building a party they can all plug into.
 
 The bit I enjoyed the most was picking up areas I have no experience in, or even an idea where to start. I can't direct a trailer, voice a narrator, model a character in 3D or set up a payment gateway from memory, but I can describe what I want clearly enough for the factory to do it, and that turns out to be most of the job.
 
@@ -119,6 +119,6 @@ Is all of this AI slop? I'm honestly still not sure. But if it's delivering valu
 
 ## Give it a go
 
-We've been enjoying it in our house, and it'll be coming out again over Christmas. If you fancy trying it with your own family or friends, open [partynight.uk](https://partynight.uk) on the TV and everyone joins on their phone.
+We've been enjoying it in our house, and it'll be coming out again over Christmas, assuming the server doesn't explode :) If you fancy trying it with your own family or friends, open [partynight.uk](https://partynight.uk) on the TV and everyone joins on their phone.
 
 Merry Christmas!
