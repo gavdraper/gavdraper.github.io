@@ -60,21 +60,6 @@ Some of the best tickets came from playing. Whilst playing games with my family 
 
 <figure><a href="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-board.png"><img src="{{site.url}}/images/posts/the-factory-throws-a-party/upswell-board.png" alt="The Party Night board in Upswell: tickets in progress on the left, each with its agent pipeline, and the Agents page on the right with a change waiting for my review and questions waiting for an answer" style="max-width:960px;width:100%;border-radius:8px"></a><figcaption>The Party Night board in Upswell, in progress on the left and the agents on the right.</figcaption></figure>
 
-A few of the games that came out the other end:
-
-<div class="cards" markdown="1">
-
-- **Copycat Café** Everyone knows the word. Except one.
-- **Gran's Gone Viral** She's got a phone. You finish her posts.
-- **Alien Tour Guide** Show Earth to your crew through a translator that keeps breaking.
-- **Complaints Department** Terrible complaints come in. Worse replies go out.
-- **Dodgy Chilli** One more pepper? Your pot might not survive it.
-- **Seagull Brain** Think like the flock. Mind the crab.
-
-</div>
-
-<!-- TODO: pick your favourites; these are taglines straight from the GameSelect catalog -->
-
 ## Things I'd never done before
 
 The part I didn't see coming is how much it let me wander into areas I've never touched. Things that I never knew enough to attempt were suddenly doable.
