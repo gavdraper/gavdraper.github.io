@@ -69,7 +69,7 @@ I was able to take on a load of tasks that I don't know how to do or have no exp
 
 None of these are things I'd have taken on for a hobby project a year ago. Each would have been a weekend of tutorials before I made anything I liked. Now the first attempt is minutes away, and I get to spend my time on whether it's any good.
 
-<figure><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/1pA7rAGRQHE" title="Party Night trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><figcaption>The Party Night trailer. I described the scenes, the factory made it.</figcaption></figure>
+<figure><div class="video"><iframe src="https://www.youtube.com/embed/1pA7rAGRQHE" title="Party Night trailer" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></figure>
 
 ## My job changed
 
