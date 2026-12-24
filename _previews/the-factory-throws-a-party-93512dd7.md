@@ -46,7 +46,7 @@ The first run built an end to end game from a prompt that took me 60 seconds to 
 
 At this point I had 3 games on 3 different URLs, and players had to leave one and join the next every time we switched. It needed a parent level party system that players join once, where they can vote on the next game, keep their scores, and move from game to game through the whole session.
 
-That was a fair bit more complex. After a couple of hours back and forth with Fable we had a plan, I left it running overnight, and came back the next day to a working party system. That became [Party Night](https://partynight.uk).
+That was a fair bit more complex. After a couple of hours back and forth with Fable we had a plan, I left it running overnight, and came back the next day to a working party system. That became [Party Night](https://partynight.uk/?ref=blog).
 
 <div class="steps"><div><i>1</i>Join once from your phone</div><div><i>2</i>Vote on the next game</div><div><i>3</i>Play, scores carry over</div></div>
 
@@ -119,6 +119,6 @@ Is all of this AI slop? I'm honestly still not sure. But if it's delivering valu
 
 ## Give it a go
 
-We've been enjoying it in our house, and it'll be coming out again over Christmas, assuming the server doesn't explode :) If you fancy trying it with your own family or friends, open [partynight.uk](https://partynight.uk) on the TV and everyone joins on their phone.
+We've been enjoying it in our house, and it'll be coming out again over Christmas, assuming the server doesn't explode :) If you fancy trying it with your own family or friends, open [partynight.uk](https://partynight.uk/?ref=blog) on the TV and everyone joins on their phone.
 
 Merry Christmas!
